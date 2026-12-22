@@ -6,16 +6,18 @@
     <title>Web2Dock Catalog — Community Web App Directory</title>
     <meta
       name="description"
-      content="Browse, search, and add curated websites and mirror feeds straight into Web2Dock on Android with one tap. Open-source and community maintained."
+      content="Curated site catalog for Web2Dock on Android. Browse mirrors and add the feed in one tap."
     />
     <meta property="og:title" content="Web2Dock Catalog" />
     <meta
       property="og:description"
-      content="Open-source external JSON catalog feed for Web2Dock. One-tap deep link integration, mirror failover, and easy community contributions."
+      content="Curated site catalog for Web2Dock on Android. One-tap app install and live mirror updates."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jinsu-2005.github.io/web2dock-catalog/" />
     <meta name="theme-color" content="#0F172A" />
     <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="apple-touch-icon" href="./assets/icon.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -108,10 +110,9 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1>Your community web catalog for Web2Dock.</h1>
+            <h1>Web2Dock site catalog.</h1>
             <p class="hero-sub">
-              Discover curated sites with mirror failover and subscribe in one tap
-              directly from the Web2Dock Android app.
+              Curated sites with backup mirrors. Add straight to Android in one tap.
             </p>
             <div class="hero-actions">
               <a
@@ -213,10 +214,8 @@
       <section class="section" id="catalog">
         <div class="container">
           <div class="section-head">
-            <h2>Explore the catalog</h2>
-            <p class="section-sub">
-              Filter by category, check active mirrors, and open entries or add the full feed directly inside Web2Dock.
-            </p>
+            <h2>Browse sites</h2>
+            <p class="section-sub">Search, filter by category, or open backup mirrors.</p>
           </div>
 
           <div class="toolbar">
@@ -296,20 +295,16 @@
       <section class="section section-alt" id="connect">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Direct App Integration</p>
-            <h2>Connect straight to Web2Dock</h2>
-            <p class="section-sub">
-              Choose whichever method fits your device. Your feed stays cached locally inside the app and refreshes whenever you want.
-            </p>
+            <p class="eyebrow">Android App</p>
+            <h2>Add to Web2Dock</h2>
+            <p class="section-sub">Pick one option. The feed stays cached in the app.</p>
           </div>
 
           <div class="steps-grid">
             <article class="step-card">
               <span class="step-num">01</span>
-              <h3>One-tap deep link</h3>
-              <p>
-                On Android with Web2Dock installed, tap the button below to open the preview dialog and subscribe immediately.
-              </p>
+              <h3>One-tap install</h3>
+              <p>Open directly inside Web2Dock on Android.</p>
               <a
                 class="btn btn-primary btn-sm"
                 href="web2dock://catalog?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjinsu-2005%2Fweb2dock-catalog%2Fmain%2Fcatalog.json"
@@ -320,10 +315,8 @@
 
             <article class="step-card">
               <span class="step-num">02</span>
-              <h3>Paste raw feed URL</h3>
-              <p>
-                Inside Web2Dock, open <strong>Catalog → Sources → Add URL</strong> and paste the repository URL or raw JSON feed link.
-              </p>
+              <h3>Paste feed URL</h3>
+              <p>Go to <strong>Catalog → Sources → Add URL</strong> and paste.</p>
               <button class="btn btn-secondary btn-sm" type="button" id="copyDeepLinkBtn">
                 Copy deep link
               </button>
@@ -331,17 +324,15 @@
 
             <article class="step-card">
               <span class="step-num">03</span>
-              <h3>Download or fork JSON</h3>
-              <p>
-                Import <code>catalog.json</code> offline via <strong>Sources → Import File</strong>, or fork this repository to host your own custom list.
-              </p>
+              <h3>Need the app?</h3>
+              <p>Download the latest APK or import <code>catalog.json</code> offline.</p>
               <a
                 class="btn btn-secondary btn-sm"
                 href="https://github.com/jinsu-2005/Web2Dock/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Get Web2Dock APK
+                Get APK
               </a>
             </article>
           </div>
@@ -352,9 +343,9 @@
         <div class="container">
           <div class="contribute-panel">
             <div class="contribute-copy">
-              <h2>Help keep the catalog fresh</h2>
+              <h2>Contribute</h2>
               <p>
-                Found a better mirror, a dead link, or a site worth sharing? Everyone is welcome to contribute through a quick GitHub Issue or Pull Request. Automated checks validate every entry before it goes live.
+                Spot a dead link or new mirror? Submit an issue or PR.
               </p>
               <div class="contribute-actions">
                 <button class="btn btn-primary" type="button" id="openBuilderBtn">
@@ -366,7 +357,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Open Issue Form
+                  Submit Site
                 </a>
                 <a
                   class="text-link"
@@ -374,7 +365,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Read contributing guide
+                  Guide
                 </a>
               </div>
             </div>
@@ -383,22 +374,22 @@
               <div class="check-row">
                 <span class="check-icon" aria-hidden="true">✓</span>
                 <div>
-                  <strong>Schema v2 validated on every PR</strong>
-                  <span>GitHub Actions catches duplicate IDs, bad categories, and unsafe URLs automatically.</span>
+                  <strong>Auto-validated PRs</strong>
+                  <span>Checks duplicate IDs, categories, and URLs.</span>
                 </div>
               </div>
               <div class="check-row">
                 <span class="check-icon" aria-hidden="true">✓</span>
                 <div>
-                  <strong>Weekly mirror health reports</strong>
-                  <span>Scheduled checks flag unreachable endpoints and WAF-protected hosts.</span>
+                  <strong>Weekly link checks</strong>
+                  <span>Flags broken sites and mirrors automatically.</span>
                 </div>
               </div>
               <div class="check-row">
                 <span class="check-icon" aria-hidden="true">✓</span>
                 <div>
-                  <strong>Instant GitHub Pages updates</strong>
-                  <span>Merging to <code>main</code> updates both this directory and the live JSON feed.</span>
+                  <strong>Instant live deploy</strong>
+                  <span>Merges to <code>main</code> update the app and site.</span>
                 </div>
               </div>
             </div>
@@ -473,10 +464,8 @@
       <div class="modal-card modal-wide">
         <div class="modal-head">
           <div>
-            <h3 id="builderTitle">New Catalog Entry Builder</h3>
-            <p class="modal-sub">
-              Fill out the fields below to generate valid schema v2 JSON for a pull request or issue.
-            </p>
+            <h3 id="builderTitle">Entry JSON Builder</h3>
+            <p class="modal-sub">Generate valid Schema v2 JSON.</p>
           </div>
           <button class="icon-btn" type="button" id="closeBuilderModal" aria-label="Close builder">
             <svg viewBox="0 0 24 24" aria-hidden="true">

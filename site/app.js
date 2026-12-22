@@ -114,36 +114,81 @@
     }
   }
 
-  function getFaviconUrl(app) {
+  function getFaviconCandidates(app) {
+    const candidates = [];
     const override = safeUrl(app.faviconOverride);
-    if (override) return override;
+    if (override) candidates.push(override);
     const host = getHost(app.primaryUrl);
-    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+    if (host) {
+      candidates.push(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`);
+      candidates.push(`https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`);
+    }
+    return candidates;
   }
 
-  function createAvatar(app, size = 42) {
+  function applyIconFallback(img, candidates, onShow, onExhausted) {
+    let idx = 0;
+    const tryNext = () => {
+      if (idx >= candidates.length) {
+        if (onExhausted) onExhausted();
+        return;
+      }
+      img.src = candidates[idx++];
+    };
+    img.addEventListener("load", () => {
+      // Google S2 returns a tiny 16x16 generic globe when no icon exists; try next source.
+      const isTinyFallback =
+        img.naturalWidth > 0 &&
+        img.naturalWidth <= 16 &&
+        img.naturalHeight <= 16 &&
+        img.src.includes("google.com/s2/favicons") &&
+        idx < candidates.length;
+      if (isTinyFallback) {
+        tryNext();
+        return;
+      }
+      if (img.naturalWidth > 0 && onShow) onShow();
+      else tryNext();
+    });
+    img.addEventListener("error", tryNext);
+    tryNext();
+  }
+
+  function createAvatar(app, size = 40) {
     const wrap = document.createElement("span");
     wrap.className = "site-avatar";
     wrap.style.width = `${size}px`;
     wrap.style.height = `${size}px`;
     wrap.setAttribute("aria-hidden", "true");
-    wrap.textContent = (app.name || "?").trim().charAt(0).toUpperCase();
 
-    const img = document.createElement("img");
-    img.src = getFaviconUrl(app);
-    img.alt = "";
-    img.width = size;
-    img.height = size;
-    img.loading = "lazy";
-    img.style.borderRadius = "11px";
-    img.style.width = "100%";
-    img.style.height = "100%";
-    img.style.objectFit = "cover";
-    img.addEventListener("load", () => {
-      wrap.textContent = "";
+    const fallback = document.createElement("span");
+    fallback.className = "site-avatar-fallback";
+    fallback.textContent = (app.name || "?").trim().charAt(0).toUpperCase();
+    wrap.appendChild(fallback);
+
+    const candidates = getFaviconCandidates(app);
+    if (candidates.length > 0) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.width = size;
+      img.height = size;
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.className = "site-avatar-img";
+      applyIconFallback(
+        img,
+        candidates,
+        () => {
+          img.classList.add("is-loaded");
+          fallback.hidden = true;
+        },
+        () => {
+          img.remove();
+          fallback.hidden = false;
+        }
+      );
       wrap.appendChild(img);
-    });
-    img.addEventListener("error", () => {});
+    }
     return wrap;
   }
 
@@ -356,7 +401,7 @@
 
     const head = document.createElement("div");
     head.className = "app-card-head";
-    head.appendChild(createAvatar(app, 42));
+    head.appendChild(createAvatar(app, 40));
 
     const titles = document.createElement("div");
     titles.className = "app-card-titles";
@@ -371,7 +416,7 @@
 
     const badgesWrap = document.createElement("div");
     badgesWrap.className = "badge-row";
-    const badges = Array.isArray(app.badges) ? app.badges.slice(0, 4) : [];
+    const badges = Array.isArray(app.badges) ? app.badges.slice(0, 3) : [];
     for (const label of badges) {
       const span = document.createElement("span");
       span.className = `badge${label.toLowerCase() === "featured" ? " badge-featured" : ""}`;
@@ -397,7 +442,7 @@
       openBtn.href = primaryHref;
       openBtn.target = "_blank";
       openBtn.rel = "noopener noreferrer";
-      openBtn.textContent = "Open site";
+      openBtn.textContent = "Open";
       foot.appendChild(openBtn);
     }
 
@@ -427,10 +472,18 @@
     const cat = state.categoriesById.get(app.categoryId);
     els.detailTitle.textContent = app.name || app.id;
     els.detailCategory.textContent = cat ? `${cat.emoji ? cat.emoji + " " : ""}${cat.title}` : app.categoryId;
-    els.detailIcon.src = getFaviconUrl(app);
-    els.detailIcon.onerror = () => {
-      els.detailIcon.src = "./assets/icon.png";
-    };
+    const modalCandidates = getFaviconCandidates(app);
+    const nextIcon = els.detailIcon.cloneNode(false);
+    nextIcon.className = "site-avatar";
+    nextIcon.width = 40;
+    nextIcon.height = 40;
+    nextIcon.alt = "";
+    nextIcon.referrerPolicy = "no-referrer";
+    els.detailIcon.replaceWith(nextIcon);
+    els.detailIcon = nextIcon;
+    applyIconFallback(nextIcon, [...modalCandidates, "./assets/icon.png"], null, () => {
+      nextIcon.src = "./assets/icon.png";
+    });
 
     els.detailBody.innerHTML = "";
 

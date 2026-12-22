@@ -648,10 +648,15 @@ html[data-theme="light"] .icon-sun {
 
 .category-bar {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   overflow-x: auto;
-  padding-bottom: 0.35rem;
-  scrollbar-width: thin;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .cat-chip {
@@ -726,19 +731,40 @@ html[data-theme="light"] .icon-sun {
 }
 
 .site-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   background: var(--surface);
   border: 1px solid var(--border);
   object-fit: cover;
+  overflow: hidden;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--accent-soft);
+}
+
+.site-avatar-fallback {
+  line-height: 1;
+}
+
+.site-avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.site-avatar-img.is-loaded {
+  opacity: 1;
 }
 
 .app-card-titles {
@@ -1254,9 +1280,21 @@ html[data-theme="light"] .icon-sun {
 }
 
 @media (max-width: 768px) {
-  .nav-links,
-  .nav-cta {
+  :root {
+    --header-h: 60px;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .nav-links {
     display: none;
+  }
+
+  .nav-cta {
+    padding: 0.44rem 0.72rem;
+    font-size: 0.8rem;
   }
 
   .mobile-menu-btn {
@@ -1264,17 +1302,123 @@ html[data-theme="light"] .icon-sun {
   }
 
   .hero {
-    padding: 2.5rem 0 2.25rem;
+    padding: 1.5rem 0 1.4rem;
+  }
+
+  .hero-grid {
+    gap: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-sub {
+    margin-top: 0.65rem;
+    font-size: 0.95rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.1rem;
+    gap: 0.55rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    padding: 0.68rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-card {
+    padding: 1rem;
+  }
+
+  .stat-grid {
+    margin: 0.9rem 0;
+    gap: 0.5rem;
+  }
+
+  .stat-box {
+    padding: 0.55rem 0.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+  }
+
+  .section {
+    padding: 2rem 0;
+  }
+
+  .section-head {
+    margin-bottom: 1rem;
+  }
+
+  .toolbar {
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .search-wrap {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+  }
+
+  .toolbar-controls .toggle-chip,
+  .toolbar-controls .select-input {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .results-meta {
+    margin: 0.75rem 0 0.85rem;
   }
 
   .steps-grid,
   .card-grid,
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .app-card {
+    padding: 0.95rem;
+    gap: 0.7rem;
+  }
+
+  .card-btn {
+    padding: 0.52rem 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .step-card {
+    padding: 1.05rem;
+    gap: 0.5rem;
   }
 
   .contribute-panel {
-    padding: 1.35rem;
+    padding: 1.15rem;
+    gap: 1.25rem;
+  }
+
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-card {
+    max-width: none;
+    max-height: 88dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 1.1rem;
+  }
+
+  .builder-actions .btn {
+    flex: 1 1 auto;
   }
 }
 
