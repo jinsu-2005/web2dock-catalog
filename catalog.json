@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "name": "WebFuseX & Web2Dock Master Catalog",
+  "name": "Web2Dock Master Catalog",
   "author": "jinsu-2005",
   "homepage": "https://github.com/jinsu-2005/web2dock-catalog",
   "updatedAt": "2026-12-22",
@@ -10,12 +10,6 @@
       "title": "Featured Anime",
       "emoji": "🎌",
       "sortOrder": 0
-    },
-    {
-      "id": "schedules",
-      "title": "Schedules & Directories",
-      "emoji": "📅",
-      "sortOrder": 1
     },
     {
       "id": "indian_anime",
@@ -60,16 +54,10 @@
       "sortOrder": 8
     },
     {
-      "id": "anime_manga_ln",
-      "title": "Anime + Manga + LN",
-      "emoji": "✨",
-      "sortOrder": 9
-    },
-    {
-      "id": "cartoons",
-      "title": "Cartoons",
-      "emoji": "📺",
-      "sortOrder": 10
+      "id": "webstream_finders",
+      "title": "Webstream Finders",
+      "emoji": "🔎",
+      "sortOrder": 1
     }
   ],
   "apps": [
@@ -78,7 +66,8 @@
       "primaryUrl": "https://www.miruro.to/",
       "mirrors": [
         "https://miruro.cx/",
-        "https://www.miruro.com/#domains"
+        "https://www.miruro.com/#domains",
+        "https://anivault.moe/"
       ],
       "name": "Miruro",
       "scheduleUrl": "https://www.miruro.to/",
@@ -101,7 +90,8 @@
       "badges": [
         "Featured",
         "HD",
-        "Sub/Dub"
+        "Sub/Dub",
+        "Auto-Next"
       ],
       "priority": 99,
       "isFeatured": true
@@ -111,7 +101,8 @@
       "primaryUrl": "https://reanime.cz/home",
       "mirrors": [
         "https://reanime.bz/",
-        "https://reanime.wtf/"
+        "https://reanime.wtf/",
+        "https://anidream.to/"
       ],
       "name": "Re:Anime",
       "scheduleUrl": "https://reanime.cz/home",
@@ -128,7 +119,11 @@
     {
       "id": "gotaku",
       "primaryUrl": "https://gotaku.to/",
-      "mirrors": [],
+      "mirrors": [
+        "https://gotaku.ch/",
+        "https://gotaku.li/",
+        "https://igotaku.to/"
+      ],
       "name": "Gotaku",
       "scheduleUrl": "https://gotaku.to/",
       "categoryId": "anime",
@@ -144,7 +139,7 @@
       "id": "anixo",
       "primaryUrl": "https://anixo.live/home",
       "mirrors": [
-        "https://anixo.live/"
+        "https://anixo.cfd/"
       ],
       "name": "AniXo",
       "scheduleUrl": "https://anixo.live/home",
@@ -218,22 +213,28 @@
         "Featured",
         "HD",
         "Sub/Dub",
-        "Schedule"
+        "Schedule",
+        "Auto-Next"
       ],
       "priority": 92,
       "isFeatured": true
     },
     {
-      "id": "weebtube",
-      "primaryUrl": "https://weebtube.cc/",
-      "mirrors": [],
-      "name": "WeebTube",
+      "id": "anistream",
+      "primaryUrl": "https://anistream.one/schedule",
+      "mirrors": [
+        "https://anistream.one/"
+      ],
+      "name": "AniStream",
+      "scheduleUrl": "https://anistream.one/schedule",
       "categoryId": "anime",
       "badges": [
+        "Featured",
+        "Schedule",
         "HD"
       ],
       "priority": 91,
-      "isFeatured": false
+      "isFeatured": true
     },
     {
       "id": "nekowatch",
@@ -250,40 +251,36 @@
       "isFeatured": true
     },
     {
+      "id": "weebtube",
+      "primaryUrl": "https://weebtube.cc/",
+      "mirrors": [],
+      "name": "WeebTube",
+      "categoryId": "anime",
+      "badges": [
+        "HD"
+      ],
+      "priority": 89,
+      "isFeatured": false
+    },
+    {
+      "id": "jjba",
+      "primaryUrl": "https://jjba.lol/",
+      "mirrors": [],
+      "name": "JJBA.lol",
+      "categoryId": "anime",
+      "badges": [],
+      "priority": 88,
+      "isFeatured": false
+    },
+    {
       "id": "animepahe",
       "primaryUrl": "https://animepahe.pw/",
       "mirrors": [],
       "name": "AnimePahe",
       "categoryId": "anime",
-      "badges": [],
-      "priority": 89,
-      "isFeatured": false
-    },
-    {
-      "id": "animesuge",
-      "primaryUrl": "https://animesuge.cz/",
-      "mirrors": [],
-      "name": "AnimeSuge",
-      "scheduleUrl": "https://animesuge.cz/",
-      "categoryId": "anime",
       "badges": [
-        "Featured",
-        "HD",
-        "Sub/Dub",
-        "Schedule"
-      ],
-      "priority": 88,
-      "isFeatured": true
-    },
-    {
-      "id": "anikoto",
-      "primaryUrl": "https://anikoto.cz/home",
-      "mirrors": [],
-      "name": "AniKoto",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Sub/Dub"
+        "HardSub",
+        "Dub"
       ],
       "priority": 87,
       "isFeatured": false
@@ -291,7 +288,12 @@
     {
       "id": "anipm",
       "primaryUrl": "https://ani.pm/",
-      "mirrors": [],
+      "mirrors": [
+        "https://anipm.pk/",
+        "https://ani.nz/",
+        "https://ani.vg/",
+        "https://anipm.tv/"
+      ],
       "name": "ani.pm",
       "categoryId": "anime",
       "badges": [
@@ -313,42 +315,162 @@
       "isFeatured": false
     },
     {
-      "id": "animekhor",
-      "primaryUrl": "https://animekhor.org/",
+      "id": "anikoto",
+      "primaryUrl": "https://anikoto.cz/home",
       "mirrors": [],
-      "name": "AnimeKhor",
+      "name": "AniKoto",
       "categoryId": "anime",
       "badges": [
-        "Donghua",
-        "HD"
+        "HD",
+        "Sub/Dub"
       ],
       "priority": 84,
       "isFeatured": false
     },
     {
-      "id": "popcornmovies",
-      "primaryUrl": "https://popcornmovies.org/home",
-      "mirrors": [],
-      "name": "PopcornMovies",
-      "categoryId": "english_movies",
+      "id": "lmanime_schedule",
+      "primaryUrl": "https://lmanime.com/schedule/",
+      "mirrors": [
+        "https://lmanime.com/"
+      ],
+      "name": "LMAnime Schedule",
+      "scheduleUrl": "https://lmanime.com/schedule/",
+      "categoryId": "anime",
       "badges": [
-        "Featured",
-        "HD"
+        "Donghua",
+        "Schedule"
+      ],
+      "priority": 83,
+      "isFeatured": false
+    },
+    {
+      "id": "tokyoinsider",
+      "primaryUrl": "https://tokyoinsider.com/library?scope=this_season",
+      "mirrors": [
+        "https://tokyoinsider.com/"
+      ],
+      "name": "TokyoInsider",
+      "scheduleUrl": "https://tokyoinsider.com/library?scope=this_season",
+      "categoryId": "anime",
+      "badges": [
+        "Seasonal",
+        "DDL"
+      ],
+      "priority": 82,
+      "isFeatured": false
+    },
+    {
+      "id": "fmhy_video",
+      "primaryUrl": "https://fmhy.net/video",
+      "mirrors": [
+        "https://fmhy.net/video",
+        "https://github.com/fmhy/FMHY/wiki/Streaming"
+      ],
+      "name": "FMHY Streaming Index",
+      "categoryId": "webstream_finders",
+      "badges": [
+        "Directory",
+        "Verified"
       ],
       "priority": 100,
       "isFeatured": true
     },
     {
-      "id": "popr",
-      "primaryUrl": "https://popr.ink/",
-      "mirrors": [],
-      "name": "Popr (Poprink)",
-      "categoryId": "english_movies",
+      "id": "everythingmoe",
+      "primaryUrl": "https://everythingmoe.com/section/anime",
+      "mirrors": [
+        "https://everythingmoe.com/simple",
+        "https://everythingmoe.com/changelog.html"
+      ],
+      "name": "EverythingMoe Index",
+      "categoryId": "webstream_finders",
       "badges": [
-        "Featured"
+        "Directory",
+        "Domain Tracker"
       ],
       "priority": 99,
       "isFeatured": true
+    },
+    {
+      "id": "animesalt_tamil",
+      "primaryUrl": "https://animesalt.ac/category/language/tamil/",
+      "mirrors": [
+        "https://animesalt.ac/"
+      ],
+      "name": "AnimeSalt Tamil",
+      "categoryId": "indian_anime",
+      "badges": [
+        "Tamil Dub",
+        "Hindi Dub"
+      ],
+      "priority": 95,
+      "isFeatured": true
+    },
+    {
+      "id": "rareanimes",
+      "primaryUrl": "https://www.rareanimes.foo/home/",
+      "mirrors": [
+        "https://www.rareanimes.foo/"
+      ],
+      "name": "Rare Toons India",
+      "categoryId": "indian_anime",
+      "badges": [
+        "Tamil/Hindi/Telugu",
+        "Cartoons"
+      ],
+      "priority": 92,
+      "isFeatured": true
+    },
+    {
+      "id": "toonstream",
+      "primaryUrl": "https://toonstream.vip/home",
+      "mirrors": [],
+      "name": "ToonStream",
+      "categoryId": "indian_anime",
+      "badges": [
+        "Multi-Audio",
+        "HD"
+      ],
+      "priority": 90,
+      "isFeatured": false
+    },
+    {
+      "id": "piratexplay",
+      "primaryUrl": "https://piratexplay.cc/home",
+      "mirrors": [],
+      "name": "PirateXPlay",
+      "categoryId": "indian_anime",
+      "badges": [
+        "Multi-Audio",
+        "DDL"
+      ],
+      "priority": 86,
+      "isFeatured": false
+    },
+    {
+      "id": "toonworld4all",
+      "primaryUrl": "https://toonworld4all.me/",
+      "mirrors": [],
+      "name": "ToonWorld4All",
+      "categoryId": "indian_anime",
+      "badges": [
+        "Multi-Audio",
+        "DDL"
+      ],
+      "priority": 84,
+      "isFeatured": false
+    },
+    {
+      "id": "watchanimeworld",
+      "primaryUrl": "https://watchanimeworld.net/",
+      "mirrors": [],
+      "name": "AnimeWorld India",
+      "categoryId": "indian_anime",
+      "badges": [
+        "Indian Dub"
+      ],
+      "priority": 80,
+      "isFeatured": false
     },
     {
       "id": "movy_racz",
@@ -395,6 +517,21 @@
       "badges": [],
       "priority": 95,
       "isFeatured": false
+    },
+    {
+      "id": "goplay",
+      "primaryUrl": "https://goplay.su/",
+      "mirrors": [
+        "https://goplaytv.cfd/"
+      ],
+      "name": "GoPlay",
+      "categoryId": "english_movies",
+      "badges": [
+        "HD",
+        "Clean UI"
+      ],
+      "priority": 95,
+      "isFeatured": true
     },
     {
       "id": "atlantic",
@@ -583,7 +720,8 @@
       "id": "ghostflix",
       "primaryUrl": "https://ghostflix.st/",
       "mirrors": [
-        "https://ghostflix.cx/"
+        "https://redflix.ac/",
+        "https://wolftv.st/"
       ],
       "name": "Ghostflix",
       "categoryId": "english_movies",
@@ -617,7 +755,9 @@
     {
       "id": "bingebang",
       "primaryUrl": "https://bingebang.sx/",
-      "mirrors": [],
+      "mirrors": [
+        "https://bingebang.club/"
+      ],
       "name": "BingeBang",
       "categoryId": "english_movies",
       "badges": [],
@@ -629,7 +769,8 @@
       "primaryUrl": "https://flixer.gd/",
       "mirrors": [
         "https://flixer.su/",
-        "https://flixer.cx/"
+        "https://flixer.cx/",
+        "https://hexa.su/"
       ],
       "name": "Flixer",
       "categoryId": "english_movies",
@@ -638,18 +779,6 @@
       ],
       "priority": 75,
       "isFeatured": false
-    },
-    {
-      "id": "netmirror",
-      "primaryUrl": "https://netmirror.gg/",
-      "mirrors": [
-        "https://netmirror.movie/"
-      ],
-      "name": "NetMirror",
-      "categoryId": "english_movies",
-      "badges": [],
-      "priority": 74,
-      "isFeatured": true
     },
     {
       "id": "cinegram",
@@ -661,182 +790,6 @@
         "HD"
       ],
       "priority": 73,
-      "isFeatured": false
-    },
-    {
-      "id": "anistream",
-      "primaryUrl": "https://anistream.one/schedule",
-      "mirrors": [
-        "https://anistream.one/"
-      ],
-      "name": "AniStream Schedule",
-      "scheduleUrl": "https://anistream.one/schedule",
-      "categoryId": "schedules",
-      "badges": [
-        "Schedule",
-        "HD"
-      ],
-      "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "lmanime_schedule",
-      "primaryUrl": "https://lmanime.com/schedule/",
-      "mirrors": [
-        "https://lmanime.com/"
-      ],
-      "name": "LMAnime Schedule",
-      "scheduleUrl": "https://lmanime.com/schedule/",
-      "categoryId": "schedules",
-      "badges": [
-        "Donghua",
-        "Schedule"
-      ],
-      "priority": 92,
-      "isFeatured": false
-    },
-    {
-      "id": "tokyoinsider",
-      "primaryUrl": "https://tokyoinsider.com/library?scope=this_season",
-      "mirrors": [
-        "https://tokyoinsider.com/"
-      ],
-      "name": "TokyoInsider",
-      "scheduleUrl": "https://tokyoinsider.com/library?scope=this_season",
-      "categoryId": "schedules",
-      "badges": [
-        "Seasonal",
-        "DDL"
-      ],
-      "priority": 88,
-      "isFeatured": false
-    },
-    {
-      "id": "everythingmoe",
-      "primaryUrl": "https://everythingmoe.com/section/anime",
-      "mirrors": [
-        "https://everythingmoe.com/simple",
-        "https://everythingmoe.com/changelog.html"
-      ],
-      "name": "EverythingMoe Index",
-      "categoryId": "schedules",
-      "badges": [
-        "Directory",
-        "Domain Tracker"
-      ],
-      "priority": 99,
-      "isFeatured": true
-    },
-    {
-      "id": "fmhy_video",
-      "primaryUrl": "https://fmhy.net/video#anime-streaming",
-      "mirrors": [
-        "https://fmhy.net/video",
-        "https://github.com/fmhy/FMHY/wiki/Streaming"
-      ],
-      "name": "FMHY Streaming Index",
-      "categoryId": "schedules",
-      "badges": [
-        "Directory",
-        "Verified"
-      ],
-      "priority": 98,
-      "isFeatured": true
-    },
-    {
-      "id": "animelok_tamil",
-      "primaryUrl": "https://animelok.net/languages/tamil",
-      "mirrors": [
-        "https://animelok.net/home"
-      ],
-      "name": "AnimeLok Tamil",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Tamil Dub",
-        "HD"
-      ],
-      "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "animesalt_tamil",
-      "primaryUrl": "https://animesalt.ac/category/language/tamil/",
-      "mirrors": [
-        "https://animesalt.ac/"
-      ],
-      "name": "AnimeSalt Tamil",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Tamil Dub",
-        "Hindi Dub"
-      ],
-      "priority": 95,
-      "isFeatured": true
-    },
-    {
-      "id": "rareanimes",
-      "primaryUrl": "https://www.rareanimes.foo/home/",
-      "mirrors": [
-        "https://www.rareanimes.foo/"
-      ],
-      "name": "Rare Toons India",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Tamil/Hindi/Telugu",
-        "Cartoons"
-      ],
-      "priority": 92,
-      "isFeatured": true
-    },
-    {
-      "id": "toonstream",
-      "primaryUrl": "https://toonstream.vip/home",
-      "mirrors": [],
-      "name": "ToonStream",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Multi-Audio",
-        "HD"
-      ],
-      "priority": 90,
-      "isFeatured": false
-    },
-    {
-      "id": "piratexplay",
-      "primaryUrl": "https://piratexplay.cc/home",
-      "mirrors": [],
-      "name": "PirateXPlay",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Multi-Audio",
-        "DDL"
-      ],
-      "priority": 86,
-      "isFeatured": false
-    },
-    {
-      "id": "toonworld4all",
-      "primaryUrl": "https://toonworld4all.me/",
-      "mirrors": [],
-      "name": "ToonWorld4All",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Multi-Audio",
-        "DDL"
-      ],
-      "priority": 84,
-      "isFeatured": false
-    },
-    {
-      "id": "watchanimeworld",
-      "primaryUrl": "https://watchanimeworld.net/",
-      "mirrors": [],
-      "name": "AnimeWorld India",
-      "categoryId": "indian_anime",
-      "badges": [
-        "Indian Dub"
-      ],
-      "priority": 80,
       "isFeatured": false
     },
     {
@@ -852,19 +805,6 @@
         "Stream"
       ],
       "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "1tamilcrow",
-      "primaryUrl": "https://www.1tamilcrow.net/",
-      "mirrors": [],
-      "name": "1TamilCrow",
-      "categoryId": "tamil_movies",
-      "badges": [
-        "Tamil",
-        "Dubbed"
-      ],
-      "priority": 95,
       "isFeatured": true
     },
     {
@@ -886,23 +826,6 @@
       "isFeatured": false
     },
     {
-      "id": "1tamilblasters",
-      "primaryUrl": "https://1tamilblasters.com/",
-      "mirrors": [
-        "https://1tamilblasters.site/",
-        "https://1tamilblasters.codes/",
-        "https://1tamilblasters.study/"
-      ],
-      "name": "1TamilBlasters",
-      "categoryId": "tamil_movies",
-      "badges": [
-        "Tamil",
-        "Rotating"
-      ],
-      "priority": 88,
-      "isFeatured": false
-    },
-    {
       "id": "kisskh",
       "primaryUrl": "https://kisskh.co/",
       "mirrors": [
@@ -916,21 +839,6 @@
         "Subbed"
       ],
       "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "goplay",
-      "primaryUrl": "https://goplay.su/",
-      "mirrors": [
-        "https://goplaytv.cfd/"
-      ],
-      "name": "GoPlay",
-      "categoryId": "k_dramas",
-      "badges": [
-        "HD",
-        "Clean UI"
-      ],
-      "priority": 95,
       "isFeatured": true
     },
     {
