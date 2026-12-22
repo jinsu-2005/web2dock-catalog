@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse Web2Dock Catalog Website
+    url: https://jinsu-2005.github.io/web2dock-catalog/
+    about: Search sites, inspect mirrors, and generate valid entry JSON.
+  - name: Web2Dock Android App Repository
+    url: https://github.com/jinsu-2005/Web2Dock
+    about: Report app bugs, request features, or download the latest APK.
+  - name: Contributing Guide
+    url: https://github.com/jinsu-2005/web2dock-catalog/blob/main/CONTRIBUTING.md
+    about: Read the catalog schema and pull request guidelines.

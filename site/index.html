@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web2Dock Catalog — Community Web App Directory</title>
+    <meta
+      name="description"
+      content="Browse, search, and add curated websites and mirror feeds straight into Web2Dock on Android with one tap. Open-source and community maintained."
+    />
+    <meta property="og:title" content="Web2Dock Catalog" />
+    <meta
+      property="og:description"
+      content="Open-source external JSON catalog feed for Web2Dock. One-tap deep link integration, mirror failover, and easy community contributions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Skip to catalog</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Web2Dock Catalog Home">
+          <img
+            class="brand-icon"
+            src="./assets/icon.png"
+            alt="Web2Dock"
+            width="34"
+            height="34"
+          />
+          <span class="brand-text">
+            <strong>Web2Dock</strong>
+            <span class="brand-sub">Catalog</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#catalog">Browse</a>
+          <a href="#connect">Connect App</a>
+          <a href="#contribute">Contribute</a>
+          <a
+            href="https://github.com/jinsu-2005/web2dock-catalog"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle light and dark theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <a
+            class="btn btn-primary btn-sm nav-cta"
+            id="navInstallLink"
+            href="web2dock://catalog?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjinsu-2005%2Fweb2dock-catalog%2Fmain%2Fcatalog.json"
+          >
+            Add to App
+          </a>
+          <button
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#catalog">Browse Catalog</a>
+          <a href="#connect">Connect to Web2Dock</a>
+          <a href="#contribute">Contribute a Site</a>
+          <a
+            href="https://github.com/jinsu-2005/web2dock-catalog"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repository
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Your community web catalog for Web2Dock.</h1>
+            <p class="hero-sub">
+              Discover curated sites with mirror failover and subscribe in one tap
+              directly from the Web2Dock Android app.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                id="heroInstallLink"
+                href="web2dock://catalog?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjinsu-2005%2Fweb2dock-catalog%2Fmain%2Fcatalog.json"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                </svg>
+                Add to Web2Dock
+              </a>
+              <button class="btn btn-secondary" id="copyFeedBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy Feed URL
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Live catalog feed status">
+            <div class="hero-card-head">
+              <img
+                src="./assets/icon.png"
+                alt=""
+                width="44"
+                height="44"
+                class="hero-card-icon"
+              />
+              <div>
+                <div class="hero-card-title" id="catalogTitle">Web2Dock Master Catalog</div>
+                <div class="hero-card-meta">
+                  <span id="catalogAuthor">by jinsu-2005</span>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span id="catalogUpdated">Updated 2026-12-22</span>
+                </div>
+              </div>
+              <span class="schema-pill" id="schemaBadge">v2</span>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-value" id="statApps">--</span>
+                <span class="stat-label">Sites</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="statCategories">--</span>
+                <span class="stat-label">Categories</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="statMirrors">--</span>
+                <span class="stat-label">Mirrors</span>
+              </div>
+            </div>
+
+            <div class="feed-box">
+              <label class="feed-label" for="rawFeedInput">Raw JSON Feed Endpoint</label>
+              <div class="feed-input-row">
+                <input
+                  id="rawFeedInput"
+                  type="text"
+                  readonly
+                  value="https://raw.githubusercontent.com/jinsu-2005/web2dock-catalog/main/catalog.json"
+                />
+                <button
+                  class="icon-btn-inline"
+                  type="button"
+                  id="copyRawInlineBtn"
+                  aria-label="Copy raw feed URL"
+                  title="Copy URL"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-card-foot">
+              <a
+                class="text-link"
+                href="./catalog.json"
+                download="catalog.json"
+                id="downloadJsonLink"
+              >
+                Download JSON
+              </a>
+              <button class="text-link" type="button" id="openBuilderHero">
+                Submit a site
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-head">
+            <h2>Explore the catalog</h2>
+            <p class="section-sub">
+              Filter by category, check active mirrors, and open entries or add the full feed directly inside Web2Dock.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <label class="sr-only" for="searchInput">Search sites, badges, or domains</label>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search sites, badges, or domains..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="toolbar-controls">
+              <button
+                class="toggle-chip"
+                id="featuredOnlyBtn"
+                type="button"
+                aria-pressed="false"
+              >
+                Featured only
+              </button>
+              <label class="sr-only" for="sortSelect">Sort entries</label>
+              <select id="sortSelect" class="select-input">
+                <option value="priority">Sort: Priority</option>
+                <option value="name">Sort: Name (A-Z)</option>
+                <option value="mirrors">Sort: Most mirrors</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            class="category-bar"
+            id="categoryBar"
+            role="tablist"
+            aria-label="Filter catalog by category"
+          ></div>
+
+          <div class="results-meta">
+            <span id="resultsCount">Loading catalog...</span>
+            <button class="text-link" id="resetFiltersBtn" type="button" hidden>
+              Clear filters
+            </button>
+          </div>
+
+          <div class="card-grid" id="catalogGrid" aria-live="polite">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>No matching sites found</h3>
+            <p>Try a different keyword or reset the active category filter.</p>
+            <button class="btn btn-secondary btn-sm" type="button" id="emptyResetBtn">
+              Reset filters
+            </button>
+          </div>
+
+          <div class="error-state" id="errorState" hidden>
+            <h3>Could not load catalog data</h3>
+            <p id="errorMessage">Please verify catalog.json is reachable and try again.</p>
+            <button class="btn btn-primary btn-sm" type="button" id="retryLoadBtn">
+              Retry
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="connect">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Direct App Integration</p>
+            <h2>Connect straight to Web2Dock</h2>
+            <p class="section-sub">
+              Choose whichever method fits your device. Your feed stays cached locally inside the app and refreshes whenever you want.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <h3>One-tap deep link</h3>
+              <p>
+                On Android with Web2Dock installed, tap the button below to open the preview dialog and subscribe immediately.
+              </p>
+              <a
+                class="btn btn-primary btn-sm"
+                href="web2dock://catalog?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjinsu-2005%2Fweb2dock-catalog%2Fmain%2Fcatalog.json"
+              >
+                Open in Web2Dock
+              </a>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <h3>Paste raw feed URL</h3>
+              <p>
+                Inside Web2Dock, open <strong>Catalog → Sources → Add URL</strong> and paste the repository URL or raw JSON feed link.
+              </p>
+              <button class="btn btn-secondary btn-sm" type="button" id="copyDeepLinkBtn">
+                Copy deep link
+              </button>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <h3>Download or fork JSON</h3>
+              <p>
+                Import <code>catalog.json</code> offline via <strong>Sources → Import File</strong>, or fork this repository to host your own custom list.
+              </p>
+              <a
+                class="btn btn-secondary btn-sm"
+                href="https://github.com/jinsu-2005/Web2Dock/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Web2Dock APK
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contribute">
+        <div class="container">
+          <div class="contribute-panel">
+            <div class="contribute-copy">
+              <h2>Help keep the catalog fresh</h2>
+              <p>
+                Found a better mirror, a dead link, or a site worth sharing? Everyone is welcome to contribute through a quick GitHub Issue or Pull Request. Automated checks validate every entry before it goes live.
+              </p>
+              <div class="contribute-actions">
+                <button class="btn btn-primary" type="button" id="openBuilderBtn">
+                  Build Entry JSON
+                </button>
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/jinsu-2005/web2dock-catalog/issues/new?template=submit-site.yml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Issue Form
+                </a>
+                <a
+                  class="text-link"
+                  href="https://github.com/jinsu-2005/web2dock-catalog/blob/main/CONTRIBUTING.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Read contributing guide
+                </a>
+              </div>
+            </div>
+
+            <div class="contribute-checklist">
+              <div class="check-row">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Schema v2 validated on every PR</strong>
+                  <span>GitHub Actions catches duplicate IDs, bad categories, and unsafe URLs automatically.</span>
+                </div>
+              </div>
+              <div class="check-row">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Weekly mirror health reports</strong>
+                  <span>Scheduled checks flag unreachable endpoints and WAF-protected hosts.</span>
+                </div>
+              </div>
+              <div class="check-row">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Instant GitHub Pages updates</strong>
+                  <span>Merging to <code>main</code> updates both this directory and the live JSON feed.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/icon.png" alt="" width="24" height="24" />
+          <span>Web2Dock Catalog</span>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/jinsu-2005/Web2Dock"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Web2Dock App
+          </a>
+          <a
+            href="https://github.com/jinsu-2005/web2dock-catalog"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Catalog Repo
+          </a>
+          <a
+            href="https://github.com/jinsu-2005/web2dock-catalog/blob/main/CONTRIBUTING.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contributing
+          </a>
+          <a
+            href="https://github.com/jinsu-2005/web2dock-catalog/issues/new?template=report-broken-link.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Report Link
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Entry Detail / Mirrors Modal -->
+    <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div class="modal-title-wrap">
+            <img id="detailIcon" class="site-avatar" src="" alt="" width="40" height="40" />
+            <div>
+              <h3 id="detailTitle">Site Name</h3>
+              <p id="detailCategory" class="modal-sub">Category</p>
+            </div>
+          </div>
+          <button class="icon-btn" type="button" id="closeDetailModal" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- JSON Entry Builder Modal -->
+    <div class="modal-backdrop" id="builderModal" hidden role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <div>
+            <h3 id="builderTitle">New Catalog Entry Builder</h3>
+            <p class="modal-sub">
+              Fill out the fields below to generate valid schema v2 JSON for a pull request or issue.
+            </p>
+          </div>
+          <button class="icon-btn" type="button" id="closeBuilderModal" aria-label="Close builder">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="builderForm" class="builder-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Display Name *</label>
+              <input id="fName" name="name" type="text" placeholder="e.g. Miruro" required />
+            </div>
+            <div class="field">
+              <label for="fId">Unique ID (slug) *</label>
+              <input id="fId" name="id" type="text" placeholder="e.g. miruro" required />
+            </div>
+            <div class="field">
+              <label for="fUrl">Primary URL *</label>
+              <input id="fUrl" name="primaryUrl" type="url" placeholder="https://example.com/" required />
+            </div>
+            <div class="field">
+              <label for="fCategory">Category *</label>
+              <select id="fCategory" name="categoryId" required></select>
+            </div>
+            <div class="field field-full">
+              <label for="fMirrors">Mirrors (one URL per line)</label>
+              <textarea id="fMirrors" name="mirrors" rows="2" placeholder="https://mirror1.example.org/"></textarea>
+            </div>
+            <div class="field">
+              <label for="fSchedule">Schedule URL (optional)</label>
+              <input id="fSchedule" name="scheduleUrl" type="url" placeholder="https://example.com/schedule" />
+            </div>
+            <div class="field">
+              <label for="fBadges">Badges (comma separated)</label>
+              <input id="fBadges" name="badges" type="text" placeholder="HD, Sub/Dub, Schedule" />
+            </div>
+            <div class="field">
+              <label for="fPriority">Priority (higher sorts first)</label>
+              <input id="fPriority" name="priority" type="number" value="50" min="0" max="999" />
+            </div>
+            <div class="field field-checkbox">
+              <label class="checkbox-label">
+                <input id="fFeatured" name="isFeatured" type="checkbox" />
+                <span>Mark as featured entry</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-error" id="builderError" role="alert" hidden></div>
+
+          <div class="json-preview-wrap">
+            <div class="json-preview-head">
+              <span>Generated JSON</span>
+              <button class="text-link" type="button" id="copyBuilderJson">Copy JSON</button>
+            </div>
+            <pre id="builderOutput" class="json-preview"></pre>
+          </div>
+
+          <div class="builder-actions">
+            <button class="btn btn-primary" type="submit">Copy JSON &amp; Validate</button>
+            <button class="btn btn-secondary" type="button" id="openPrefilledIssue">
+              Open Pre-filled GitHub Issue
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

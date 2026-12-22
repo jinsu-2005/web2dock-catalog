@@ -1,0 +1,63 @@
+name: Submit a Site
+description: Propose a new website or app entry for the Web2Dock Master Catalog.
+title: "Add site: "
+labels: ["catalog-submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to **Web2Dock Catalog**! Fill out the details below so maintainers can add your entry cleanly.
+        Tip: You can also use the **Build Entry JSON** modal on the [catalog website](https://jinsu-2005.github.io/web2dock-catalog/#contribute).
+  - type: input
+    id: name
+    attributes:
+      label: Display Name
+      placeholder: e.g. Miruro
+    validations:
+      required: true
+  - type: input
+    id: primary_url
+    attributes:
+      label: Primary URL
+      placeholder: https://example.com/
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - anime (Featured Anime)
+        - webstream_finders (Webstream Finders)
+        - indian_anime (Indian Anime & Dubs)
+        - english_movies (English Movies & TV Shows)
+        - tamil_movies (Tamil Movies)
+        - k_dramas (K-Dramas)
+        - japanese_movies (Japanese Movies)
+        - manga (Manga)
+        - light_novels (Light Novels)
+    validations:
+      required: true
+  - type: textarea
+    id: mirrors
+    attributes:
+      label: Mirror URLs (optional)
+      description: One HTTPS/HTTP URL per line.
+      placeholder: |
+        https://mirror1.example.org/
+        https://mirror2.example.net/
+  - type: input
+    id: schedule_url
+    attributes:
+      label: Schedule URL (optional)
+      placeholder: https://example.com/schedule
+  - type: input
+    id: badges
+    attributes:
+      label: Badges (optional)
+      placeholder: HD, Sub/Dub, Schedule
+  - type: textarea
+    id: json_snippet
+    attributes:
+      label: Ready-to-paste JSON snippet (optional)
+      render: json

@@ -1,0 +1,32 @@
+name: Report Broken Link
+description: Report a dead URL, domain change, or suggest updated mirrors.
+title: "Broken link: "
+labels: ["broken-link", "needs-review"]
+body:
+  - type: input
+    id: entry_id
+    attributes:
+      label: Site Name or Catalog ID
+      placeholder: e.g. miruro
+    validations:
+      required: true
+  - type: input
+    id: broken_url
+    attributes:
+      label: Broken URL
+      placeholder: https://example.com/
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue (404, domain parked, redirect loop, etc.)
+    validations:
+      required: true
+  - type: textarea
+    id: replacement_urls
+    attributes:
+      label: Working replacement or mirror URLs (optional)
+      description: One URL per line.
+      placeholder: https://new-mirror.example.org/
