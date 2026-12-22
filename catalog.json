@@ -1,30 +1,789 @@
 {
   "schemaVersion": 2,
-  "name": "Web2Dock Custom Catalog",
-  "description": "Personal external JSON catalog for Web2Dock. Edit catalog.json on GitHub to add your own categories and sites.",
-  "author": "Jinsu J",
+  "name": "WebFuseX & Web2Dock Master Catalog",
+  "description": "Verified working streaming, manga, light novel, schedule, and directory catalog indexed against EverythingMoe and FMHY.",
+  "author": "jinsu-2005",
   "homepage": "https://github.com/jinsu-2005/web2dock-catalog",
   "updatedAt": "2026-12-22",
   "categories": [
     {
-      "id": "featured",
-      "title": "Featured",
-      "emoji": "⭐",
+      "id": "anime",
+      "title": "Featured Anime",
+      "emoji": "🎌",
       "sortOrder": 0
+    },
+    {
+      "id": "schedules",
+      "title": "Schedules & Directories",
+      "emoji": "📅",
+      "sortOrder": 1
+    },
+    {
+      "id": "indian_anime",
+      "title": "Indian Anime & Dubs",
+      "emoji": "🇮🇳",
+      "sortOrder": 2
+    },
+    {
+      "id": "english_movies",
+      "title": "English Movies & TV Shows",
+      "emoji": "🎬",
+      "sortOrder": 3
+    },
+    {
+      "id": "tamil_movies",
+      "title": "Tamil Movies",
+      "emoji": "🎥",
+      "sortOrder": 4
+    },
+    {
+      "id": "k_dramas",
+      "title": "K-Dramas",
+      "emoji": "🇰🇷",
+      "sortOrder": 5
+    },
+    {
+      "id": "japanese_movies",
+      "title": "Japanese Movies",
+      "emoji": "🗾",
+      "sortOrder": 6
+    },
+    {
+      "id": "manga",
+      "title": "Manga",
+      "emoji": "📖",
+      "sortOrder": 7
+    },
+    {
+      "id": "light_novels",
+      "title": "Light Novels",
+      "emoji": "📚",
+      "sortOrder": 8
+    },
+    {
+      "id": "anime_manga_ln",
+      "title": "Anime + Manga + LN",
+      "emoji": "✨",
+      "sortOrder": 9
+    },
+    {
+      "id": "cartoons",
+      "title": "Cartoons",
+      "emoji": "📺",
+      "sortOrder": 10
     }
   ],
   "apps": [
     {
-      "id": "example_placeholder",
-      "primaryUrl": "https://example.com/",
-      "mirrors": [],
-      "name": "Example Site (Replace Me)",
-      "description": "Edit catalog.json on GitHub to replace this entry with your own sites",
-      "scheduleUrl": null,
-      "categoryId": "featured",
-      "badges": ["Template"],
-      "priority": 10,
+      "id": "reanime",
+      "primaryUrl": "https://reanime.cz/home",
+      "mirrors": [
+        "https://reanime.bz/",
+        "https://reanime.wtf/"
+      ],
+      "name": "Re:Anime",
+      "description": "EverythingMoe #1 anime streamer with hard/soft subs and daily countdown schedules",
+      "scheduleUrl": "https://reanime.cz/home",
+      "categoryId": "anime",
+      "badges": ["HD", "Sub/Dub", "Schedule"],
+      "priority": 100,
       "isFeatured": true
+    },
+    {
+      "id": "anikoto",
+      "primaryUrl": "https://anikoto.cz/home",
+      "mirrors": [],
+      "name": "AniKoto",
+      "description": "EverythingMoe #2 anime platform with large library and fast daily sub/dub updates",
+      "categoryId": "anime",
+      "badges": ["HD", "Sub/Dub"],
+      "priority": 98,
+      "isFeatured": true
+    },
+    {
+      "id": "gotaku",
+      "primaryUrl": "https://gotaku.to/",
+      "mirrors": [],
+      "name": "Gotaku",
+      "description": "EverythingMoe #3 clean hard-sub anime player with dedicated airing schedule",
+      "scheduleUrl": "https://gotaku.to/",
+      "categoryId": "anime",
+      "badges": ["HD", "HardSub", "Schedule"],
+      "priority": 96,
+      "isFeatured": true
+    },
+    {
+      "id": "miruro",
+      "primaryUrl": "https://www.miruro.to/",
+      "mirrors": [
+        "https://miruro.cx/",
+        "https://www.miruro.com/#domains"
+      ],
+      "name": "Miruro",
+      "description": "EverythingMoe #4 modern anime streamer with estimated airing schedule and AniList sync",
+      "scheduleUrl": "https://www.miruro.to/",
+      "categoryId": "anime",
+      "badges": ["HD", "Schedule", "Sync"],
+      "priority": 95,
+      "isFeatured": true
+    },
+    {
+      "id": "anipm",
+      "primaryUrl": "https://ani.pm/",
+      "mirrors": [],
+      "name": "ani.pm",
+      "description": "EverythingMoe #5 fast multi-quality anime streamer with hard and soft subs",
+      "categoryId": "anime",
+      "badges": ["HD", "Multi-Quality"],
+      "priority": 92,
+      "isFeatured": true
+    },
+    {
+      "id": "animepahe",
+      "primaryUrl": "https://animepahe.pw/",
+      "mirrors": [],
+      "name": "AnimePahe",
+      "description": "EverythingMoe #6 lightweight, low-bandwidth encoded anime with DDL support",
+      "categoryId": "anime",
+      "badges": ["Mini-Encode", "DDL"],
+      "priority": 90,
+      "isFeatured": true
+    },
+    {
+      "id": "anizone",
+      "primaryUrl": "https://anizone.to/",
+      "mirrors": [],
+      "name": "AniZone",
+      "description": "EverythingMoe #7 ad-free anime streaming site with clean player",
+      "categoryId": "anime",
+      "badges": ["HD", "No Ads"],
+      "priority": 88,
+      "isFeatured": true
+    },
+    {
+      "id": "mkissa",
+      "primaryUrl": "https://mkissa.to/",
+      "mirrors": [],
+      "name": "MKissa",
+      "description": "EverythingMoe #9 high-speed anime streaming portal",
+      "categoryId": "anime",
+      "badges": ["HD"],
+      "priority": 85,
+      "isFeatured": false
+    },
+    {
+      "id": "kickassanime",
+      "primaryUrl": "https://kaa.lt/",
+      "mirrors": [
+        "https://kaa.al/"
+      ],
+      "name": "KickAssAnime",
+      "description": "EverythingMoe #10 long-running anime site with today's release schedule",
+      "scheduleUrl": "https://kaa.lt/",
+      "categoryId": "anime",
+      "badges": ["HD", "Schedule"],
+      "priority": 84,
+      "isFeatured": true
+    },
+    {
+      "id": "animesuge",
+      "primaryUrl": "https://animesuge.cz/",
+      "mirrors": [],
+      "name": "AnimeSuge",
+      "description": "High-traffic sub/dub anime catalog with estimated release schedule",
+      "scheduleUrl": "https://animesuge.cz/",
+      "categoryId": "anime",
+      "badges": ["HD", "Sub/Dub", "Schedule"],
+      "priority": 82,
+      "isFeatured": false
+    },
+    {
+      "id": "anixo",
+      "primaryUrl": "https://anixo.live/home",
+      "mirrors": [
+        "https://anixo.live/"
+      ],
+      "name": "AniXo",
+      "description": "HD sub/dub anime streamer featuring a live weekly airing schedule",
+      "scheduleUrl": "https://anixo.live/home",
+      "categoryId": "anime",
+      "badges": ["HD", "Schedule"],
+      "priority": 80,
+      "isFeatured": false
+    },
+    {
+      "id": "aniyan",
+      "primaryUrl": "https://aniyan.to/home",
+      "mirrors": [
+        "https://aniyan.to/"
+      ],
+      "name": "Aniyan",
+      "description": "HD sub/dub anime streamer with weekly release schedule and Watch2gether rooms (avoid logins)",
+      "scheduleUrl": "https://aniyan.to/schedule",
+      "categoryId": "anime",
+      "badges": ["HD", "Sub/Dub", "Schedule", "Caution"],
+      "priority": 79,
+      "isFeatured": false
+    },
+    {
+      "id": "anilight",
+      "primaryUrl": "https://anilight.live/",
+      "mirrors": [],
+      "name": "AniLight",
+      "description": "7,200+ titles with PWA support and 3-way AniList, MAL, and Simkl sync",
+      "scheduleUrl": "https://anilight.live/",
+      "categoryId": "anime",
+      "badges": ["PWA", "3-Way Sync", "Schedule"],
+      "priority": 78,
+      "isFeatured": false
+    },
+    {
+      "id": "hinatatv",
+      "primaryUrl": "https://hinatatv.site/",
+      "mirrors": [],
+      "name": "HinataTV",
+      "description": "Seasonal anime streamer with episode tracking and local-time weekly airing schedule (avoid logins)",
+      "scheduleUrl": "https://hinatatv.site/",
+      "categoryId": "anime",
+      "badges": ["HD", "Schedule", "Caution"],
+      "priority": 77,
+      "isFeatured": false
+    },
+    {
+      "id": "animex",
+      "primaryUrl": "https://animex.one/home",
+      "mirrors": [],
+      "name": "AnimeX",
+      "description": "Multi-source sub/dub anime streaming interface",
+      "categoryId": "anime",
+      "badges": ["HD", "Sub/Dub"],
+      "priority": 75,
+      "isFeatured": false
+    },
+    {
+      "id": "anidap",
+      "primaryUrl": "https://anidap.se/",
+      "mirrors": [],
+      "name": "Anidap",
+      "description": "Community-focused anime streamer with MAL auto-sync and public playlists",
+      "categoryId": "anime",
+      "badges": ["HD", "MAL Sync"],
+      "priority": 74,
+      "isFeatured": false
+    },
+    {
+      "id": "weebtube",
+      "primaryUrl": "https://weebtube.cc/",
+      "mirrors": [],
+      "name": "WeebTube",
+      "description": "Anime streaming portal listed on JustIndex (use with adblock; avoid logins/downloads)",
+      "categoryId": "anime",
+      "badges": ["HD", "Caution"],
+      "priority": 73,
+      "isFeatured": false
+    },
+    {
+      "id": "anikuro",
+      "primaryUrl": "https://anikuro.to/",
+      "mirrors": [
+        "https://anikuro.site/"
+      ],
+      "name": "AniKuro",
+      "description": "Multi-source anime scraper with AniList sync and custom UI themes",
+      "categoryId": "anime",
+      "badges": ["HD", "AniList"],
+      "priority": 72,
+      "isFeatured": false
+    },
+    {
+      "id": "animekhor",
+      "primaryUrl": "https://animekhor.org/",
+      "mirrors": [],
+      "name": "AnimeKhor",
+      "description": "Top-ranked Chinese Donghua streaming library with English subtitles",
+      "categoryId": "anime",
+      "badges": ["Donghua", "HD"],
+      "priority": 70,
+      "isFeatured": false
+    },
+    {
+      "id": "anistream",
+      "primaryUrl": "https://anistream.one/schedule",
+      "mirrors": [
+        "https://anistream.one/"
+      ],
+      "name": "AniStream Schedule",
+      "description": "Dedicated daily anime release schedule with airing times and HD streaming",
+      "scheduleUrl": "https://anistream.one/schedule",
+      "categoryId": "schedules",
+      "badges": ["Schedule", "HD"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "lmanime_schedule",
+      "primaryUrl": "https://lmanime.com/schedule/",
+      "mirrors": [
+        "https://lmanime.com/"
+      ],
+      "name": "LMAnime Schedule",
+      "description": "Dedicated Donghua and seasonal anime release schedule",
+      "scheduleUrl": "https://lmanime.com/schedule/",
+      "categoryId": "schedules",
+      "badges": ["Donghua", "Schedule"],
+      "priority": 92,
+      "isFeatured": false
+    },
+    {
+      "id": "tokyoinsider",
+      "primaryUrl": "https://tokyoinsider.com/library?scope=this_season",
+      "mirrors": [
+        "https://tokyoinsider.com/"
+      ],
+      "name": "TokyoInsider",
+      "description": "Seasonal anime index and direct download library (login required for DDL)",
+      "scheduleUrl": "https://tokyoinsider.com/library?scope=this_season",
+      "categoryId": "schedules",
+      "badges": ["Seasonal", "DDL"],
+      "priority": 88,
+      "isFeatured": false
+    },
+    {
+      "id": "everythingmoe",
+      "primaryUrl": "https://everythingmoe.com/section/anime",
+      "mirrors": [
+        "https://everythingmoe.com/simple",
+        "https://everythingmoe.com/changelog.html"
+      ],
+      "name": "EverythingMoe Index",
+      "description": "Live ranked directory and domain migration changelog for anime, manga, and novels",
+      "categoryId": "schedules",
+      "badges": ["Directory", "Domain Tracker"],
+      "priority": 99,
+      "isFeatured": true
+    },
+    {
+      "id": "fmhy_video",
+      "primaryUrl": "https://fmhy.net/video#anime-streaming",
+      "mirrors": [
+        "https://fmhy.net/video",
+        "https://github.com/fmhy/FMHY/wiki/Streaming"
+      ],
+      "name": "FMHY Streaming Index",
+      "description": "Community-curated index of verified movies, TV, anime, and live TV sites",
+      "categoryId": "schedules",
+      "badges": ["Directory", "Verified"],
+      "priority": 98,
+      "isFeatured": true
+    },
+    {
+      "id": "animelok_tamil",
+      "primaryUrl": "https://animelok.net/languages/tamil",
+      "mirrors": [
+        "https://animelok.net/home"
+      ],
+      "name": "AnimeLok Tamil",
+      "description": "Tamil-dubbed anime episodes and movies with Hindi/Telugu options",
+      "categoryId": "indian_anime",
+      "badges": ["Tamil Dub", "HD"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "animesalt_tamil",
+      "primaryUrl": "https://animesalt.ac/category/language/tamil/",
+      "mirrors": [
+        "https://animesalt.ac/"
+      ],
+      "name": "AnimeSalt Tamil",
+      "description": "High-traffic Indian dubbed anime hub with dedicated Tamil catalog",
+      "categoryId": "indian_anime",
+      "badges": ["Tamil Dub", "Hindi Dub"],
+      "priority": 95,
+      "isFeatured": true
+    },
+    {
+      "id": "rareanimes",
+      "primaryUrl": "https://www.rareanimes.foo/home/",
+      "mirrors": [
+        "https://www.rareanimes.foo/"
+      ],
+      "name": "Rare Toons India",
+      "description": "Classic and new anime/cartoons in Hindi, Tamil, and Telugu dubs",
+      "categoryId": "indian_anime",
+      "badges": ["Tamil/Hindi/Telugu", "Cartoons"],
+      "priority": 92,
+      "isFeatured": true
+    },
+    {
+      "id": "toonstream",
+      "primaryUrl": "https://toonstream.vip/home",
+      "mirrors": [],
+      "name": "ToonStream",
+      "description": "Multi-audio Indian anime and cartoon streaming platform",
+      "categoryId": "indian_anime",
+      "badges": ["Multi-Audio", "HD"],
+      "priority": 90,
+      "isFeatured": false
+    },
+    {
+      "id": "piratexplay",
+      "primaryUrl": "https://piratexplay.cc/home",
+      "mirrors": [],
+      "name": "PirateXPlay",
+      "description": "Indian multi-audio anime, cartoons, and movies with download support",
+      "categoryId": "indian_anime",
+      "badges": ["Multi-Audio", "DDL"],
+      "priority": 86,
+      "isFeatured": false
+    },
+    {
+      "id": "toonworld4all",
+      "primaryUrl": "https://toonworld4all.me/",
+      "mirrors": [],
+      "name": "ToonWorld4All",
+      "description": "Archive of Hindi, Tamil, and Telugu dubbed anime series and animated films",
+      "categoryId": "indian_anime",
+      "badges": ["Multi-Audio", "DDL"],
+      "priority": 84,
+      "isFeatured": false
+    },
+    {
+      "id": "watchanimeworld",
+      "primaryUrl": "https://watchanimeworld.net/",
+      "mirrors": [],
+      "name": "AnimeWorld India",
+      "description": "Hindi and regional Indian dubbed anime episodes",
+      "categoryId": "indian_anime",
+      "badges": ["Indian Dub"],
+      "priority": 80,
+      "isFeatured": false
+    },
+    {
+      "id": "rivestream",
+      "primaryUrl": "https://www.rivestream.app/",
+      "mirrors": [],
+      "name": "RiveStream",
+      "description": "FMHY top-ranked movie, TV show, and anime streaming hub",
+      "categoryId": "english_movies",
+      "badges": ["HD", "4K", "Multi-Server"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "netmirror",
+      "primaryUrl": "https://netmirror.gg/",
+      "mirrors": [
+        "https://netmirror.movie/"
+      ],
+      "name": "NetMirror",
+      "description": "OTT-style mirror portal for Hollywood, Bollywood, South Indian, and K-Drama streams",
+      "categoryId": "english_movies",
+      "badges": ["OTT Mirror", "Multi-Audio"],
+      "priority": 96,
+      "isFeatured": true
+    },
+    {
+      "id": "shuttletv",
+      "primaryUrl": "https://shuttletv.su/",
+      "mirrors": [
+        "https://shuttletv.me/",
+        "https://shuttletv.cr/"
+      ],
+      "name": "ShuttleTV",
+      "description": "Fast high-traffic streaming site for English movies, TV shows, and animation",
+      "categoryId": "english_movies",
+      "badges": ["HD", "Fast"],
+      "priority": 92,
+      "isFeatured": true
+    },
+    {
+      "id": "67movies",
+      "primaryUrl": "https://67movies.net/",
+      "mirrors": [],
+      "name": "67Movies",
+      "description": "Clean UI movie and TV streaming platform (official successor to 456movies)",
+      "categoryId": "english_movies",
+      "badges": ["HD", "Clean UI"],
+      "priority": 90,
+      "isFeatured": true
+    },
+    {
+      "id": "cinegram",
+      "primaryUrl": "https://cinegram.tv/home",
+      "mirrors": [],
+      "name": "Cinegram",
+      "description": "Popular HD movie and series streamer with strong server speeds in India",
+      "categoryId": "english_movies",
+      "badges": ["HD", "Fast in India"],
+      "priority": 88,
+      "isFeatured": false
+    },
+    {
+      "id": "flixer",
+      "primaryUrl": "https://flixer.su/",
+      "mirrors": [
+        "https://flixer.gd/"
+      ],
+      "name": "Flixer",
+      "description": "Modern Netflix-style movie and TV streaming site",
+      "categoryId": "english_movies",
+      "badges": ["HD"],
+      "priority": 85,
+      "isFeatured": false
+    },
+    {
+      "id": "popcornmovies",
+      "primaryUrl": "https://popcornmovies.org/home",
+      "mirrors": [],
+      "name": "PopcornMovies",
+      "description": "Reliable catalog of English movies and TV series with multiple embed players",
+      "categoryId": "english_movies",
+      "badges": ["HD"],
+      "priority": 82,
+      "isFeatured": false
+    },
+    {
+      "id": "popr",
+      "primaryUrl": "https://popr.ink/",
+      "mirrors": [],
+      "name": "Popr (Poprink)",
+      "description": "HD movies and TV shows streaming catalog (use with adblock; avoid logins)",
+      "categoryId": "english_movies",
+      "badges": ["HD", "Caution"],
+      "priority": 80,
+      "isFeatured": false
+    },
+    {
+      "id": "tamilgun",
+      "primaryUrl": "https://tamilgun.now/movies/",
+      "mirrors": [
+        "https://tamilgun.group/"
+      ],
+      "name": "TamilGun",
+      "description": "Direct online streaming for new and classic Tamil movies in HD",
+      "categoryId": "tamil_movies",
+      "badges": ["Tamil", "Stream"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "1tamilcrow",
+      "primaryUrl": "https://www.1tamilcrow.net/",
+      "mirrors": [],
+      "name": "1TamilCrow",
+      "description": "Tamil movies and Tamil-dubbed releases available for online playback",
+      "categoryId": "tamil_movies",
+      "badges": ["Tamil", "Dubbed"],
+      "priority": 95,
+      "isFeatured": true
+    },
+    {
+      "id": "1tamilmv",
+      "primaryUrl": "https://www.1tamilmv.re/",
+      "mirrors": [
+        "https://1tamilmv.do/",
+        "https://1tamilmv.cards/",
+        "https://1tamilmv.fr/"
+      ],
+      "name": "1TamilMV",
+      "description": "Tamil, Telugu, Malayalam, and Hindi forum (domains rotate frequently; may need DNS/VPN in India)",
+      "categoryId": "tamil_movies",
+      "badges": ["Tamil", "Forum", "Rotating"],
+      "priority": 90,
+      "isFeatured": false
+    },
+    {
+      "id": "1tamilblasters",
+      "primaryUrl": "https://1tamilblasters.com/",
+      "mirrors": [
+        "https://1tamilblasters.site/",
+        "https://1tamilblasters.codes/",
+        "https://1tamilblasters.study/"
+      ],
+      "name": "1TamilBlasters",
+      "description": "South Indian & Tamil movie release index (domains rotate frequently)",
+      "categoryId": "tamil_movies",
+      "badges": ["Tamil", "Rotating"],
+      "priority": 88,
+      "isFeatured": false
+    },
+    {
+      "id": "kisskh",
+      "primaryUrl": "https://kisskh.co/",
+      "mirrors": [
+        "https://kisskh.do/",
+        "https://kisskh.nl/"
+      ],
+      "name": "KissKH",
+      "description": "Top Asian drama streamer for K-Dramas, C-Dramas, and J-Dramas in HD",
+      "categoryId": "k_dramas",
+      "badges": ["HD", "Subbed"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "goplay",
+      "primaryUrl": "https://goplay.su/",
+      "mirrors": [
+        "https://goplaytv.cfd/"
+      ],
+      "name": "GoPlay",
+      "description": "Ad-free high-bitrate K-Drama and Asian series streaming",
+      "categoryId": "k_dramas",
+      "badges": ["HD", "Clean UI"],
+      "priority": 95,
+      "isFeatured": true
+    },
+    {
+      "id": "jp_films",
+      "primaryUrl": "https://jp-films.com/",
+      "mirrors": [],
+      "name": "JP-Films",
+      "description": "Dedicated library for Japanese movies and live-action dramas with English subs",
+      "categoryId": "japanese_movies",
+      "badges": ["J-Movies", "Subbed"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "comix",
+      "primaryUrl": "https://comix.ws/",
+      "mirrors": [],
+      "name": "Comix",
+      "description": "EverythingMoe #1 high-traffic manga hub with fast chapter updates",
+      "categoryId": "manga",
+      "badges": ["Manga", "Fast"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "mangadot",
+      "primaryUrl": "https://mangadot.net/",
+      "mirrors": [],
+      "name": "MangaDot",
+      "description": "EverythingMoe #2 manga reader with clean layout and active chapter uploads",
+      "categoryId": "manga",
+      "badges": ["Manga", "HD"],
+      "priority": 96,
+      "isFeatured": true
+    },
+    {
+      "id": "mangafire",
+      "primaryUrl": "https://mangafire.to/home",
+      "mirrors": [],
+      "name": "MangaFire",
+      "description": "Multi-language manga reader with volume and chapter browsing",
+      "categoryId": "manga",
+      "badges": ["Manga", "Multi-Lang"],
+      "priority": 94,
+      "isFeatured": true
+    },
+    {
+      "id": "atsu",
+      "primaryUrl": "https://atsu.moe/",
+      "mirrors": [],
+      "name": "Atsumaru (Atsu)",
+      "description": "Fast, minimalist manga reader ranked top 5 on EverythingMoe",
+      "categoryId": "manga",
+      "badges": ["Manga", "Clean UI"],
+      "priority": 92,
+      "isFeatured": false
+    },
+    {
+      "id": "weebcentral",
+      "primaryUrl": "https://weebcentral.com/",
+      "mirrors": [],
+      "name": "WeebCentral",
+      "description": "High-quality official manga scans and chapter releases",
+      "categoryId": "manga",
+      "badges": ["Manga", "Official Scans"],
+      "priority": 90,
+      "isFeatured": true
+    },
+    {
+      "id": "kagane",
+      "primaryUrl": "https://kagane.org/",
+      "mirrors": [],
+      "name": "Kagane",
+      "description": "High-resolution manga reader (migrated from kagane.to)",
+      "categoryId": "manga",
+      "badges": ["Manga", "HD"],
+      "priority": 88,
+      "isFeatured": false
+    },
+    {
+      "id": "mangadex",
+      "primaryUrl": "https://mangadex.org/",
+      "mirrors": [],
+      "name": "MangaDex",
+      "description": "Ad-free community scanlation hub with extensive metadata and tracking",
+      "categoryId": "manga",
+      "badges": ["Scanlations", "No Ads"],
+      "priority": 86,
+      "isFeatured": true
+    },
+    {
+      "id": "onisaga",
+      "primaryUrl": "https://onisaga.com/home",
+      "mirrors": [],
+      "name": "OniSaga",
+      "description": "Manga and manhwa reader with clean vertical scroll mode",
+      "categoryId": "manga",
+      "badges": ["Manga", "Manhwa"],
+      "priority": 82,
+      "isFeatured": false
+    },
+    {
+      "id": "chikari",
+      "primaryUrl": "https://chikari.moe/",
+      "mirrors": [
+        "https://lightnovelworld.net/"
+      ],
+      "name": "Chikari (ex-LightNovelWorld)",
+      "description": "Official LightNovelWorld merge destination for light novels and web novels",
+      "categoryId": "light_novels",
+      "badges": ["Light Novels", "Web Novels"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "allmanga",
+      "primaryUrl": "https://allmanga.to/anime?tr=sub&cty=ALL",
+      "mirrors": [
+        "https://allmanga.to/"
+      ],
+      "name": "AllManga",
+      "description": "All-in-one platform for anime streaming, manga reading, and light novels",
+      "categoryId": "anime_manga_ln",
+      "badges": ["All-in-One", "Sub/Dub"],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "nekowatch",
+      "primaryUrl": "https://nekowatch.xyz/",
+      "mirrors": [],
+      "name": "NekoWatch",
+      "description": "Combined anime, manga, and airing schedule tracker/player",
+      "scheduleUrl": "https://nekowatch.xyz/",
+      "categoryId": "anime_manga_ln",
+      "badges": ["Anime", "Manga", "Schedule"],
+      "priority": 90,
+      "isFeatured": false
+    },
+    {
+      "id": "kimcartoon",
+      "primaryUrl": "https://kimcartoon.si/",
+      "mirrors": [
+        "https://kimcartoon.me/"
+      ],
+      "name": "KimCartoon",
+      "description": "Western cartoons and animated series archive (use with ad-blocking enabled)",
+      "categoryId": "cartoons",
+      "badges": ["Cartoons", "Archive"],
+      "priority": 90,
+      "isFeatured": false
     }
   ]
 }
