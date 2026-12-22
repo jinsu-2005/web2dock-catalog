@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "name": "Web2Dock Custom Catalog",
+  "description": "Personal external JSON catalog for Web2Dock. Edit catalog.json on GitHub to add your own categories and sites.",
+  "author": "Jinsu J",
+  "homepage": "https://github.com/jinsu-2005/web2dock-catalog",
+  "updatedAt": "2026-12-22",
+  "categories": [
+    {
+      "id": "featured",
+      "title": "Featured",
+      "emoji": "⭐",
+      "sortOrder": 0
+    }
+  ],
+  "apps": [
+    {
+      "id": "example_placeholder",
+      "primaryUrl": "https://example.com/",
+      "mirrors": [],
+      "name": "Example Site (Replace Me)",
+      "description": "Edit catalog.json on GitHub to replace this entry with your own sites",
+      "scheduleUrl": null,
+      "categoryId": "featured",
+      "badges": ["Template"],
+      "priority": 10,
+      "isFeatured": true
+    }
+  ]
+}
