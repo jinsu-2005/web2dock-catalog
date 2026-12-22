@@ -4,6 +4,8 @@
   const DEEP_LINK = `web2dock://catalog?url=${encodeURIComponent(RAW_FEED_URL)}`;
   const REPO_URL = "https://github.com/jinsu-2005/web2dock-catalog";
 
+  const getPageSize = () => (window.innerWidth <= 768 ? 6 : 9);
+
   const state = {
     catalog: null,
     categoriesById: new Map(),
@@ -11,6 +13,7 @@
     query: "",
     featuredOnly: false,
     sort: "priority",
+    visibleCount: getPageSize(),
   };
 
   const els = {
@@ -31,6 +34,9 @@
     resultsCount: document.getElementById("resultsCount"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
     catalogGrid: document.getElementById("catalogGrid"),
+    loadMoreWrap: document.getElementById("loadMoreWrap"),
+    loadMoreBtn: document.getElementById("loadMoreBtn"),
+    showLessBtn: document.getElementById("showLessBtn"),
     emptyState: document.getElementById("emptyState"),
     emptyResetBtn: document.getElementById("emptyResetBtn"),
     errorState: document.getElementById("errorState"),
@@ -318,6 +324,7 @@
     btn.append(text, num);
     btn.addEventListener("click", () => {
       state.categoryId = id;
+      state.visibleCount = getPageSize();
       els.categoryBar.querySelectorAll(".cat-chip").forEach((chip) => {
         const active = chip.dataset.categoryId === id;
         chip.classList.toggle("active", active);
@@ -370,29 +377,48 @@
   function renderApps() {
     const filtered = getFilteredApps();
     const total = state.catalog?.apps?.length || 0;
+    const pageSize = getPageSize();
     const hasFilters = state.categoryId !== "all" || state.featuredOnly || state.query.trim() !== "";
 
     els.resetFiltersBtn.hidden = !hasFilters;
-    els.resultsCount.textContent =
-      filtered.length === total
-        ? `Showing all ${total} sites`
-        : `Showing ${filtered.length} of ${total} sites`;
-
     els.catalogGrid.innerHTML = "";
     if (filtered.length === 0) {
+      els.resultsCount.textContent = `Showing 0 of ${total} sites`;
       els.catalogGrid.hidden = true;
+      els.loadMoreWrap.hidden = true;
       els.emptyState.hidden = false;
       return;
     }
+
+    const visible = filtered.slice(0, state.visibleCount);
+    const remaining = filtered.length - visible.length;
+
+    els.resultsCount.textContent =
+      visible.length === filtered.length && filtered.length === total
+        ? `Showing all ${total} sites`
+        : `Showing ${visible.length} of ${filtered.length} sites`;
 
     els.emptyState.hidden = true;
     els.catalogGrid.hidden = false;
 
     const fragment = document.createDocumentFragment();
-    for (const app of filtered) {
+    for (const app of visible) {
       fragment.appendChild(createAppCard(app));
     }
     els.catalogGrid.appendChild(fragment);
+
+    const canShowLess = visible.length > pageSize;
+    if (remaining > 0 || canShowLess) {
+      els.loadMoreWrap.hidden = false;
+      els.loadMoreBtn.hidden = remaining <= 0;
+      if (remaining > 0) {
+        const nextBatch = Math.min(pageSize, remaining);
+        els.loadMoreBtn.textContent = `Show ${nextBatch} more (${remaining} left)`;
+      }
+      els.showLessBtn.hidden = !canShowLess;
+    } else {
+      els.loadMoreWrap.hidden = true;
+    }
   }
 
   function createAppCard(app) {
@@ -619,6 +645,7 @@
     state.query = "";
     state.featuredOnly = false;
     state.sort = "priority";
+    state.visibleCount = getPageSize();
     els.searchInput.value = "";
     els.featuredOnlyBtn.setAttribute("aria-pressed", "false");
     els.sortSelect.value = "priority";
@@ -633,18 +660,32 @@
   function bindEvents() {
     els.searchInput.addEventListener("input", (e) => {
       state.query = e.target.value;
+      state.visibleCount = getPageSize();
       renderApps();
     });
 
     els.featuredOnlyBtn.addEventListener("click", () => {
       state.featuredOnly = !state.featuredOnly;
+      state.visibleCount = getPageSize();
       els.featuredOnlyBtn.setAttribute("aria-pressed", String(state.featuredOnly));
       renderApps();
     });
 
     els.sortSelect.addEventListener("change", (e) => {
       state.sort = e.target.value;
+      state.visibleCount = getPageSize();
       renderApps();
+    });
+
+    els.loadMoreBtn.addEventListener("click", () => {
+      state.visibleCount += getPageSize();
+      renderApps();
+    });
+
+    els.showLessBtn.addEventListener("click", () => {
+      state.visibleCount = getPageSize();
+      renderApps();
+      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
     });
 
     els.resetFiltersBtn.addEventListener("click", resetFilters);
