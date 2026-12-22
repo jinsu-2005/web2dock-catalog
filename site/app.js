@@ -425,41 +425,51 @@
     const card = document.createElement("article");
     card.className = "app-card";
 
-    const head = document.createElement("div");
-    head.className = "app-card-head";
-    head.appendChild(createAvatar(app, 40));
+    card.appendChild(createAvatar(app, 36));
 
-    const titles = document.createElement("div");
+    const titles = document.createElement("button");
+    titles.type = "button";
     titles.className = "app-card-titles";
+    titles.addEventListener("click", () => openDetailModal(app));
+
+    const nameRow = document.createElement("div");
+    nameRow.className = "app-name-row";
     const name = document.createElement("h3");
     name.className = "app-name";
     name.textContent = app.name || app.id;
-    const host = document.createElement("div");
-    host.className = "app-host";
-    host.textContent = getHost(app.primaryUrl);
-    titles.append(name, host);
-    head.appendChild(titles);
+    nameRow.appendChild(name);
 
-    const badgesWrap = document.createElement("div");
-    badgesWrap.className = "badge-row";
-    const badges = Array.isArray(app.badges) ? app.badges.slice(0, 3) : [];
-    for (const label of badges) {
-      const span = document.createElement("span");
-      span.className = `badge${label.toLowerCase() === "featured" ? " badge-featured" : ""}`;
-      span.textContent = label;
-      badgesWrap.appendChild(span);
+    if (app.isFeatured) {
+      const star = document.createElement("span");
+      star.className = "app-featured-dot";
+      star.title = "Featured";
+      star.setAttribute("aria-label", "Featured");
+      nameRow.appendChild(star);
     }
 
+    const meta = document.createElement("div");
+    meta.className = "app-host";
     const mirrorCount = Array.isArray(app.mirrors) ? app.mirrors.length : 0;
-    if (mirrorCount > 0) {
-      const mSpan = document.createElement("span");
-      mSpan.className = "badge";
-      mSpan.textContent = `${mirrorCount} ${mirrorCount === 1 ? "mirror" : "mirrors"}`;
-      badgesWrap.appendChild(mSpan);
-    }
+    const hostText = getHost(app.primaryUrl);
+    meta.textContent =
+      mirrorCount > 0
+        ? `${hostText} · ${mirrorCount} ${mirrorCount === 1 ? "mirror" : "mirrors"}`
+        : hostText;
 
-    const foot = document.createElement("div");
-    foot.className = "app-card-foot";
+    titles.append(nameRow, meta);
+    card.appendChild(titles);
+
+    const actions = document.createElement("div");
+    actions.className = "app-card-actions";
+
+    const detailsBtn = document.createElement("button");
+    detailsBtn.type = "button";
+    detailsBtn.className = "card-icon-btn";
+    detailsBtn.setAttribute("aria-label", mirrorCount > 0 ? "View mirrors and details" : "View details");
+    detailsBtn.title = mirrorCount > 0 ? `${mirrorCount} mirrors` : "Details";
+    detailsBtn.textContent = mirrorCount > 0 ? `+${mirrorCount}` : "•••";
+    detailsBtn.addEventListener("click", () => openDetailModal(app));
+    actions.appendChild(detailsBtn);
 
     const primaryHref = safeUrl(app.primaryUrl);
     if (primaryHref) {
@@ -469,28 +479,10 @@
       openBtn.target = "_blank";
       openBtn.rel = "noopener noreferrer";
       openBtn.textContent = "Open";
-      foot.appendChild(openBtn);
+      actions.appendChild(openBtn);
     }
 
-    const scheduleHref = safeUrl(app.scheduleUrl);
-    if (scheduleHref) {
-      const schedBtn = document.createElement("a");
-      schedBtn.className = "card-btn";
-      schedBtn.href = scheduleHref;
-      schedBtn.target = "_blank";
-      schedBtn.rel = "noopener noreferrer";
-      schedBtn.textContent = "Schedule";
-      foot.appendChild(schedBtn);
-    }
-
-    const detailsBtn = document.createElement("button");
-    detailsBtn.type = "button";
-    detailsBtn.className = "card-btn";
-    detailsBtn.textContent = mirrorCount > 0 ? "Mirrors" : "Details";
-    detailsBtn.addEventListener("click", () => openDetailModal(app));
-    foot.appendChild(detailsBtn);
-
-    card.append(head, badgesWrap, foot);
+    card.appendChild(actions);
     return card;
   }
 

@@ -700,41 +700,34 @@ html[data-theme="light"] .icon-sun {
   color: var(--muted);
 }
 
-/* Catalog Grid */
+/* Catalog Grid — Condensed rows */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.6rem;
 }
 
 .app-card {
   display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  align-items: center;
+  gap: 0.65rem;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.1rem;
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.7rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .app-card:hover {
   border-color: var(--accent-border);
   background: var(--card-hover);
-  transform: translateY(-2px);
-}
-
-.app-card-head {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
 }
 
 .site-avatar {
   position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   object-fit: cover;
@@ -744,7 +737,7 @@ html[data-theme="light"] .icon-sun {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   color: var(--accent-soft);
 }
 
@@ -758,7 +751,7 @@ html[data-theme="light"] .icon-sun {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 9px;
   opacity: 0;
   transition: opacity 0.18s ease;
 }
@@ -770,67 +763,89 @@ html[data-theme="light"] .icon-sun {
 .app-card-titles {
   min-width: 0;
   flex: 1;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .app-name {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.app-featured-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  flex-shrink: 0;
+}
+
 .app-host {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-top: 0.08rem;
 }
 
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.2rem 0.52rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-
-.badge-featured {
-  background: var(--accent-tint);
-  border-color: var(--accent-border);
-  color: var(--accent-soft);
-}
-
-.app-card-foot {
-  margin-top: auto;
+.app-card-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--border);
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
-.card-btn {
-  flex: 1;
+.card-icon-btn {
+  height: 30px;
+  min-width: 34px;
+  padding: 0 0.45rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.46rem 0.65rem;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.card-icon-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-soft);
+  background: var(--accent-tint);
+}
+
+.card-btn {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.7rem;
+  border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -871,8 +886,8 @@ html[data-theme="light"] .icon-sun {
 }
 
 .skeleton-card {
-  height: 170px;
-  border-radius: var(--radius-lg);
+  height: 60px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: linear-gradient(90deg, var(--card) 25%, var(--card-hover) 50%, var(--card) 75%);
   background-size: 200% 100%;
@@ -1398,17 +1413,17 @@ html[data-theme="light"] .icon-sun {
   .card-grid,
   .form-grid {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .app-card {
-    padding: 0.95rem;
-    gap: 0.7rem;
+    padding: 0.55rem 0.65rem;
+    gap: 0.6rem;
   }
 
-  .card-btn {
-    padding: 0.52rem 0.6rem;
-    font-size: 0.82rem;
+  .card-btn,
+  .card-icon-btn {
+    height: 32px;
   }
 
   .step-card {
