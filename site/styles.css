@@ -1062,44 +1062,85 @@ html[data-theme="light"] .icon-sun {
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 1.75rem 0 2.25rem;
+  padding: 2.25rem 0 1.75rem;
   background: var(--surface);
 }
 
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  font-size: 0.92rem;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.96rem;
 }
 
 .footer-brand img {
-  border-radius: 6px;
+  border-radius: 7px;
 }
 
-.footer-links {
+.footer-desc {
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 28ch;
+}
+
+.footer-col h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
-.footer-links a {
+.footer-col a {
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--muted);
 }
 
-.footer-links a:hover {
-  color: var(--text);
+.footer-col a:hover {
+  color: var(--accent-soft);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-top {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-top:hover {
+  color: var(--accent-soft);
 }
 
 /* Modals */
@@ -1470,6 +1511,24 @@ html[data-theme="light"] .icon-sun {
     align-items: flex-start;
     padding: 1.05rem;
     gap: 0.85rem;
+  }
+
+  .site-footer {
+    padding: 1.75rem 0 1.4rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
   }
 
   .modal-backdrop {

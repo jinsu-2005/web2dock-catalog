@@ -1,0 +1,17 @@
+{
+  "name": "Web2Dock Catalog",
+  "short_name": "Web2Dock",
+  "description": "Curated site catalog and JSON feed for Web2Dock on Android.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}

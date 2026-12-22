@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jinsu-2005.github.io/web2dock-catalog/sitemap.xml

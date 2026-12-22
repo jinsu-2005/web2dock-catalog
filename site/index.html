@@ -8,6 +8,10 @@
       name="description"
       content="Curated site catalog for Web2Dock on Android. Browse mirrors and add the feed in one tap."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="jinsu-2005" />
+    <link rel="canonical" href="https://jinsu-2005.github.io/web2dock-catalog/" />
+    <meta property="og:site_name" content="Web2Dock Catalog" />
     <meta property="og:title" content="Web2Dock Catalog" />
     <meta
       property="og:description"
@@ -15,10 +19,44 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jinsu-2005.github.io/web2dock-catalog/" />
+    <meta
+      property="og:image"
+      content="https://jinsu-2005.github.io/web2dock-catalog/assets/icon.png"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Web2Dock Catalog" />
+    <meta
+      name="twitter:description"
+      content="Curated site catalog for Web2Dock on Android. One-tap app install and live mirror updates."
+    />
+    <meta
+      name="twitter:image"
+      content="https://jinsu-2005.github.io/web2dock-catalog/assets/icon.png"
+    />
     <meta name="theme-color" content="#0F172A" />
     <link rel="icon" type="image/png" href="./assets/icon.png" />
     <link rel="apple-touch-icon" href="./assets/icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Web2Dock Catalog",
+        "url": "https://jinsu-2005.github.io/web2dock-catalog/",
+        "description": "Curated external JSON catalog feed and directory for Web2Dock on Android.",
+        "author": {
+          "@type": "Person",
+          "name": "jinsu-2005",
+          "url": "https://github.com/jinsu-2005"
+        },
+        "mainEntity": {
+          "@type": "DataCatalog",
+          "name": "Web2Dock Master Catalog",
+          "url": "https://jinsu-2005.github.io/web2dock-catalog/catalog.json"
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#catalog">Skip to catalog</a>
@@ -441,47 +479,132 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <img src="./assets/icon.png" alt="" width="24" height="24" />
-          <span>Web2Dock Catalog</span>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <div class="footer-brand">
+              <img src="./assets/icon.png" alt="Web2Dock" width="26" height="26" />
+              <span>Web2Dock Catalog</span>
+            </div>
+            <p class="footer-desc">
+              Curated site directory and JSON feed for Web2Dock on Android.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>App</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://jinsu-2005.github.io/Web2Dock/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Web2Dock App
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/Web2Dock/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Download APK
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/Web2Dock"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  App GitHub
+                </a>
+              </li>
+              <li>
+                <a href="web2dock://catalog?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjinsu-2005%2Fweb2dock-catalog%2Fmain%2Fcatalog.json">
+                  Add to App
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Catalog</h3>
+            <ul>
+              <li><a href="#catalog">Browse Sites</a></li>
+              <li>
+                <a
+                  href="https://raw.githubusercontent.com/jinsu-2005/web2dock-catalog/main/catalog.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Raw JSON
+                </a>
+              </li>
+              <li>
+                <a href="./catalog.json" target="_blank" rel="noopener noreferrer">
+                  Pages JSON
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/web2dock-catalog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Catalog GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Community</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/web2dock-catalog/issues/new?template=submit-site.yml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Submit Site
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/web2dock-catalog/issues/new?template=report-broken-link.yml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Report Link
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/web2dock-catalog/blob/main/CONTRIBUTING.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Contributing
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jinsu-2005/web2dock-catalog/blob/main/CODE_OF_CONDUCT.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Code of Conduct
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-links">
-          <a
-            href="https://jinsu-2005.github.io/Web2Dock/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Web2Dock App
-          </a>
-          <a
-            href="https://github.com/jinsu-2005/Web2Dock"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            App GitHub
-          </a>
-          <a
-            href="https://github.com/jinsu-2005/web2dock-catalog"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Catalog GitHub
-          </a>
-          <a
-            href="https://github.com/jinsu-2005/web2dock-catalog/blob/main/CONTRIBUTING.md"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Contributing
-          </a>
-          <a
-            href="https://github.com/jinsu-2005/web2dock-catalog/issues/new?template=report-broken-link.yml"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Report Link
-          </a>
+
+        <div class="footer-bottom">
+          <span>© 2026 jinsu-2005 · Community-maintained catalog</span>
+          <a href="#top" class="footer-top">Back to top ↑</a>
         </div>
       </div>
     </footer>
