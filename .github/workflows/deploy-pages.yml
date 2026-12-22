@@ -38,6 +38,8 @@ jobs:
           cp -r site/* _site/
           cp catalog.json _site/catalog.json
           touch _site/.nojekyll
+          sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" _site/index.html _site/404.html
+          sed -i "s#<lastmod>[^<]*</lastmod>#<lastmod>$(date -u +%F)</lastmod>#" _site/sitemap.xml
 
       - uses: actions/configure-pages@v5
 
