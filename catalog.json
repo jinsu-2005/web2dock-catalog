@@ -74,6 +74,39 @@
   ],
   "apps": [
     {
+      "id": "miruro",
+      "primaryUrl": "https://www.miruro.to/",
+      "mirrors": [
+        "https://miruro.cx/",
+        "https://www.miruro.com/#domains"
+      ],
+      "name": "Miruro",
+      "scheduleUrl": "https://www.miruro.to/",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "HD",
+        "Schedule",
+        "Sync"
+      ],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "animex",
+      "primaryUrl": "https://animex.one/home",
+      "mirrors": [],
+      "name": "AnimeX",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "HD",
+        "Sub/Dub"
+      ],
+      "priority": 99,
+      "isFeatured": true
+    },
+    {
       "id": "reanime",
       "primaryUrl": "https://reanime.cz/home",
       "mirrors": [
@@ -84,22 +117,10 @@
       "scheduleUrl": "https://reanime.cz/home",
       "categoryId": "anime",
       "badges": [
+        "Featured",
         "HD",
         "Sub/Dub",
         "Schedule"
-      ],
-      "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "anikoto",
-      "primaryUrl": "https://anikoto.cz/home",
-      "mirrors": [],
-      "name": "AniKoto",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Sub/Dub"
       ],
       "priority": 98,
       "isFeatured": true
@@ -112,112 +133,12 @@
       "scheduleUrl": "https://gotaku.to/",
       "categoryId": "anime",
       "badges": [
-        "HD",
-        "HardSub",
-        "Schedule"
-      ],
-      "priority": 96,
-      "isFeatured": true
-    },
-    {
-      "id": "miruro",
-      "primaryUrl": "https://www.miruro.to/",
-      "mirrors": [
-        "https://miruro.cx/",
-        "https://www.miruro.com/#domains"
-      ],
-      "name": "Miruro",
-      "scheduleUrl": "https://www.miruro.to/",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Schedule",
-        "Sync"
-      ],
-      "priority": 95,
-      "isFeatured": true
-    },
-    {
-      "id": "anipm",
-      "primaryUrl": "https://ani.pm/",
-      "mirrors": [],
-      "name": "ani.pm",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Multi-Quality"
-      ],
-      "priority": 92,
-      "isFeatured": true
-    },
-    {
-      "id": "animepahe",
-      "primaryUrl": "https://animepahe.pw/",
-      "mirrors": [],
-      "name": "AnimePahe",
-      "categoryId": "anime",
-      "badges": [
-        "Mini-Encode",
-        "DDL"
-      ],
-      "priority": 90,
-      "isFeatured": true
-    },
-    {
-      "id": "anizone",
-      "primaryUrl": "https://anizone.to/",
-      "mirrors": [],
-      "name": "AniZone",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "No Ads"
-      ],
-      "priority": 88,
-      "isFeatured": true
-    },
-    {
-      "id": "mkissa",
-      "primaryUrl": "https://mkissa.to/",
-      "mirrors": [],
-      "name": "MKissa",
-      "categoryId": "anime",
-      "badges": [
-        "HD"
-      ],
-      "priority": 85,
-      "isFeatured": false
-    },
-    {
-      "id": "kickassanime",
-      "primaryUrl": "https://kaa.lt/",
-      "mirrors": [
-        "https://kaa.al/"
-      ],
-      "name": "KickAssAnime",
-      "scheduleUrl": "https://kaa.lt/",
-      "categoryId": "anime",
-      "badges": [
+        "Featured",
         "HD",
         "Schedule"
       ],
-      "priority": 84,
+      "priority": 97,
       "isFeatured": true
-    },
-    {
-      "id": "animesuge",
-      "primaryUrl": "https://animesuge.cz/",
-      "mirrors": [],
-      "name": "AnimeSuge",
-      "scheduleUrl": "https://animesuge.cz/",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Sub/Dub",
-        "Schedule"
-      ],
-      "priority": 82,
-      "isFeatured": false
     },
     {
       "id": "anixo",
@@ -229,11 +150,60 @@
       "scheduleUrl": "https://anixo.live/home",
       "categoryId": "anime",
       "badges": [
+        "Featured",
         "HD",
         "Schedule"
       ],
-      "priority": 80,
-      "isFeatured": false
+      "priority": 96,
+      "isFeatured": true
+    },
+    {
+      "id": "kickassanime",
+      "primaryUrl": "https://kaa.lt/",
+      "mirrors": [
+        "https://kaa.al/"
+      ],
+      "name": "KickAssAnime",
+      "scheduleUrl": "https://kaa.lt/",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "HD",
+        "Schedule"
+      ],
+      "priority": 95,
+      "isFeatured": true
+    },
+    {
+      "id": "anilight",
+      "primaryUrl": "https://anilight.live/",
+      "mirrors": [],
+      "name": "AniLight",
+      "scheduleUrl": "https://anilight.live/",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "PWA",
+        "Schedule",
+        "Sync"
+      ],
+      "priority": 94,
+      "isFeatured": true
+    },
+    {
+      "id": "hinatatv",
+      "primaryUrl": "https://hinatatv.site/",
+      "mirrors": [],
+      "name": "HinataTV",
+      "scheduleUrl": "https://hinatatv.site/",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "HD",
+        "Schedule"
+      ],
+      "priority": 93,
+      "isFeatured": true
     },
     {
       "id": "aniyan",
@@ -245,69 +215,13 @@
       "scheduleUrl": "https://aniyan.to/schedule",
       "categoryId": "anime",
       "badges": [
+        "Featured",
         "HD",
         "Sub/Dub",
-        "Schedule",
-        "Caution"
-      ],
-      "priority": 79,
-      "isFeatured": false
-    },
-    {
-      "id": "anilight",
-      "primaryUrl": "https://anilight.live/",
-      "mirrors": [],
-      "name": "AniLight",
-      "scheduleUrl": "https://anilight.live/",
-      "categoryId": "anime",
-      "badges": [
-        "PWA",
-        "3-Way Sync",
         "Schedule"
       ],
-      "priority": 78,
-      "isFeatured": false
-    },
-    {
-      "id": "hinatatv",
-      "primaryUrl": "https://hinatatv.site/",
-      "mirrors": [],
-      "name": "HinataTV",
-      "scheduleUrl": "https://hinatatv.site/",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Schedule",
-        "Caution"
-      ],
-      "priority": 77,
-      "isFeatured": false
-    },
-    {
-      "id": "animex",
-      "primaryUrl": "https://animex.one/home",
-      "mirrors": [],
-      "name": "AnimeX",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "Sub/Dub"
-      ],
-      "priority": 75,
-      "isFeatured": false
-    },
-    {
-      "id": "anidap",
-      "primaryUrl": "https://anidap.se/",
-      "mirrors": [],
-      "name": "Anidap",
-      "categoryId": "anime",
-      "badges": [
-        "HD",
-        "MAL Sync"
-      ],
-      "priority": 74,
-      "isFeatured": false
+      "priority": 92,
+      "isFeatured": true
     },
     {
       "id": "weebtube",
@@ -316,25 +230,86 @@
       "name": "WeebTube",
       "categoryId": "anime",
       "badges": [
-        "HD",
-        "Caution"
+        "HD"
       ],
-      "priority": 73,
+      "priority": 91,
       "isFeatured": false
     },
     {
-      "id": "anikuro",
-      "primaryUrl": "https://anikuro.to/",
-      "mirrors": [
-        "https://anikuro.site/"
+      "id": "nekowatch",
+      "primaryUrl": "https://nekowatch.xyz/",
+      "mirrors": [],
+      "name": "NekoWatch",
+      "scheduleUrl": "https://nekowatch.xyz/",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "Schedule"
       ],
-      "name": "AniKuro",
+      "priority": 90,
+      "isFeatured": true
+    },
+    {
+      "id": "animepahe",
+      "primaryUrl": "https://animepahe.pw/",
+      "mirrors": [],
+      "name": "AnimePahe",
+      "categoryId": "anime",
+      "badges": [],
+      "priority": 89,
+      "isFeatured": false
+    },
+    {
+      "id": "animesuge",
+      "primaryUrl": "https://animesuge.cz/",
+      "mirrors": [],
+      "name": "AnimeSuge",
+      "scheduleUrl": "https://animesuge.cz/",
+      "categoryId": "anime",
+      "badges": [
+        "Featured",
+        "HD",
+        "Sub/Dub",
+        "Schedule"
+      ],
+      "priority": 88,
+      "isFeatured": true
+    },
+    {
+      "id": "anikoto",
+      "primaryUrl": "https://anikoto.cz/home",
+      "mirrors": [],
+      "name": "AniKoto",
       "categoryId": "anime",
       "badges": [
         "HD",
-        "AniList"
+        "Sub/Dub"
       ],
-      "priority": 72,
+      "priority": 87,
+      "isFeatured": false
+    },
+    {
+      "id": "anipm",
+      "primaryUrl": "https://ani.pm/",
+      "mirrors": [],
+      "name": "ani.pm",
+      "categoryId": "anime",
+      "badges": [
+        "HD"
+      ],
+      "priority": 86,
+      "isFeatured": false
+    },
+    {
+      "id": "anizone",
+      "primaryUrl": "https://anizone.to/",
+      "mirrors": [],
+      "name": "AniZone",
+      "categoryId": "anime",
+      "badges": [
+        "HD"
+      ],
+      "priority": 85,
       "isFeatured": false
     },
     {
@@ -347,7 +322,345 @@
         "Donghua",
         "HD"
       ],
-      "priority": 70,
+      "priority": 84,
+      "isFeatured": false
+    },
+    {
+      "id": "popcornmovies",
+      "primaryUrl": "https://popcornmovies.org/home",
+      "mirrors": [],
+      "name": "PopcornMovies",
+      "categoryId": "english_movies",
+      "badges": [
+        "Featured",
+        "HD"
+      ],
+      "priority": 100,
+      "isFeatured": true
+    },
+    {
+      "id": "popr",
+      "primaryUrl": "https://popr.ink/",
+      "mirrors": [],
+      "name": "Popr (Poprink)",
+      "categoryId": "english_movies",
+      "badges": [
+        "Featured"
+      ],
+      "priority": 99,
+      "isFeatured": true
+    },
+    {
+      "id": "movy_racz",
+      "primaryUrl": "https://www.racz.to/",
+      "mirrors": [
+        "https://movy.sc/"
+      ],
+      "name": "Racz (Movy)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 98,
+      "isFeatured": false
+    },
+    {
+      "id": "vumeto",
+      "primaryUrl": "https://vumeto.live/",
+      "mirrors": [],
+      "name": "Vumeto",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 97,
+      "isFeatured": false
+    },
+    {
+      "id": "sevenmovies",
+      "primaryUrl": "https://7movies.mn/",
+      "mirrors": [
+        "https://7movies.la/"
+      ],
+      "name": "7Movies",
+      "categoryId": "english_movies",
+      "badges": [
+        "HD"
+      ],
+      "priority": 96,
+      "isFeatured": false
+    },
+    {
+      "id": "bingebox",
+      "primaryUrl": "https://bingebox.st/",
+      "mirrors": [],
+      "name": "BingeBox",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 95,
+      "isFeatured": false
+    },
+    {
+      "id": "atlantic",
+      "primaryUrl": "https://atlantic.st/",
+      "mirrors": [
+        "https://fprime.at/"
+      ],
+      "name": "Atlantic (fprime)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 94,
+      "isFeatured": false
+    },
+    {
+      "id": "sweetfox",
+      "primaryUrl": "https://sweetfox.st/",
+      "mirrors": [
+        "https://111flix.net/"
+      ],
+      "name": "SweetFox (111flix)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 93,
+      "isFeatured": false
+    },
+    {
+      "id": "flystream",
+      "primaryUrl": "https://flystream.net/",
+      "mirrors": [],
+      "name": "FlyStream",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 92,
+      "isFeatured": false
+    },
+    {
+      "id": "cinelite",
+      "primaryUrl": "https://cinelite.st/",
+      "mirrors": [],
+      "name": "CineLite",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 91,
+      "isFeatured": false
+    },
+    {
+      "id": "vivarium",
+      "primaryUrl": "https://vivarium.st/",
+      "mirrors": [
+        "https://vivarium.cx/",
+        "https://sinya.st/"
+      ],
+      "name": "Vivarium (Sinya)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 90,
+      "isFeatured": false
+    },
+    {
+      "id": "arrowtv",
+      "primaryUrl": "https://arrowtv.net/",
+      "mirrors": [
+        "https://arrowtv.st/",
+        "https://www.cinezo.st/",
+        "https://www.flikhub.net/"
+      ],
+      "name": "ArrowTV (Cinezo)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 89,
+      "isFeatured": false
+    },
+    {
+      "id": "cinejoy",
+      "primaryUrl": "https://cinejoy.pk/",
+      "mirrors": [],
+      "name": "Cinejoy",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 88,
+      "isFeatured": false
+    },
+    {
+      "id": "chillflix",
+      "primaryUrl": "https://www.chillflix.lol/",
+      "mirrors": [
+        "https://toflix.co/",
+        "https://vuflix.co/"
+      ],
+      "name": "Chillflix (Toflix / Vuflix)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 87,
+      "isFeatured": false
+    },
+    {
+      "id": "way2movies",
+      "primaryUrl": "https://way2movies.vip/",
+      "mirrors": [
+        "https://old.way2movies.vip/",
+        "https://beta.way2movies.live/",
+        "https://way2movies.live/"
+      ],
+      "name": "Way2Movies",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 86,
+      "isFeatured": false
+    },
+    {
+      "id": "moanatv",
+      "primaryUrl": "https://moanatv.live/",
+      "mirrors": [
+        "https://moanatv.lfmx.app/beta"
+      ],
+      "name": "MoanaTV",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 85,
+      "isFeatured": false
+    },
+    {
+      "id": "cuebox",
+      "primaryUrl": "https://cuebox.tv/",
+      "mirrors": [
+        "https://reelix.ac/"
+      ],
+      "name": "Cuebox (Reelix)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 84,
+      "isFeatured": false
+    },
+    {
+      "id": "rivestream",
+      "primaryUrl": "https://www.rivestream.app/",
+      "mirrors": [
+        "https://rivestream.st/",
+        "https://rivestream.pro/",
+        "https://rivestream.cz/",
+        "https://watch.corsflix.net/",
+        "https://watch.corsflix.dpdns.org/"
+      ],
+      "name": "RiveStream",
+      "categoryId": "english_movies",
+      "badges": [
+        "HD",
+        "Multi-Server"
+      ],
+      "priority": 83,
+      "isFeatured": false
+    },
+    {
+      "id": "sleepy",
+      "primaryUrl": "https://sleepy.lat/",
+      "mirrors": [],
+      "name": "Sleepy",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 82,
+      "isFeatured": false
+    },
+    {
+      "id": "meowtv",
+      "primaryUrl": "https://meowtv.ru/",
+      "mirrors": [
+        "https://flickystream.mov/"
+      ],
+      "name": "MeowTV (FlickyStream)",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 81,
+      "isFeatured": false
+    },
+    {
+      "id": "nexa",
+      "primaryUrl": "https://nexa.mov/",
+      "mirrors": [],
+      "name": "Nexa",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 80,
+      "isFeatured": false
+    },
+    {
+      "id": "ghostflix",
+      "primaryUrl": "https://ghostflix.st/",
+      "mirrors": [
+        "https://ghostflix.cx/"
+      ],
+      "name": "Ghostflix",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 79,
+      "isFeatured": false
+    },
+    {
+      "id": "dulo",
+      "primaryUrl": "https://dulo.mov/",
+      "mirrors": [],
+      "name": "Dulo",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 78,
+      "isFeatured": false
+    },
+    {
+      "id": "spacedom",
+      "primaryUrl": "https://spacedom.live/",
+      "mirrors": [
+        "https://grand.spacedom.vip/",
+        "https://spacedom.vip/"
+      ],
+      "name": "Spacedom",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 77,
+      "isFeatured": false
+    },
+    {
+      "id": "bingebang",
+      "primaryUrl": "https://bingebang.sx/",
+      "mirrors": [],
+      "name": "BingeBang",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 76,
+      "isFeatured": false
+    },
+    {
+      "id": "flixer",
+      "primaryUrl": "https://flixer.gd/",
+      "mirrors": [
+        "https://flixer.su/",
+        "https://flixer.cx/"
+      ],
+      "name": "Flixer",
+      "categoryId": "english_movies",
+      "badges": [
+        "HD"
+      ],
+      "priority": 75,
+      "isFeatured": false
+    },
+    {
+      "id": "netmirror",
+      "primaryUrl": "https://netmirror.gg/",
+      "mirrors": [
+        "https://netmirror.movie/"
+      ],
+      "name": "NetMirror",
+      "categoryId": "english_movies",
+      "badges": [],
+      "priority": 74,
+      "isFeatured": true
+    },
+    {
+      "id": "cinegram",
+      "primaryUrl": "https://cinegram.tv/home",
+      "mirrors": [],
+      "name": "Cinegram",
+      "categoryId": "english_movies",
+      "badges": [
+        "HD"
+      ],
+      "priority": 73,
       "isFeatured": false
     },
     {
@@ -522,116 +835,6 @@
       "categoryId": "indian_anime",
       "badges": [
         "Indian Dub"
-      ],
-      "priority": 80,
-      "isFeatured": false
-    },
-    {
-      "id": "rivestream",
-      "primaryUrl": "https://www.rivestream.app/",
-      "mirrors": [],
-      "name": "RiveStream",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD",
-        "4K",
-        "Multi-Server"
-      ],
-      "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "netmirror",
-      "primaryUrl": "https://netmirror.gg/",
-      "mirrors": [
-        "https://netmirror.movie/"
-      ],
-      "name": "NetMirror",
-      "categoryId": "english_movies",
-      "badges": [
-        "OTT Mirror",
-        "Multi-Audio"
-      ],
-      "priority": 96,
-      "isFeatured": true
-    },
-    {
-      "id": "shuttletv",
-      "primaryUrl": "https://shuttletv.su/",
-      "mirrors": [
-        "https://shuttletv.me/",
-        "https://shuttletv.cr/"
-      ],
-      "name": "ShuttleTV",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD",
-        "Fast"
-      ],
-      "priority": 92,
-      "isFeatured": true
-    },
-    {
-      "id": "67movies",
-      "primaryUrl": "https://67movies.net/",
-      "mirrors": [],
-      "name": "67Movies",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD",
-        "Clean UI"
-      ],
-      "priority": 90,
-      "isFeatured": true
-    },
-    {
-      "id": "cinegram",
-      "primaryUrl": "https://cinegram.tv/home",
-      "mirrors": [],
-      "name": "Cinegram",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD",
-        "Fast in India"
-      ],
-      "priority": 88,
-      "isFeatured": false
-    },
-    {
-      "id": "flixer",
-      "primaryUrl": "https://flixer.su/",
-      "mirrors": [
-        "https://flixer.gd/"
-      ],
-      "name": "Flixer",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD"
-      ],
-      "priority": 85,
-      "isFeatured": false
-    },
-    {
-      "id": "popcornmovies",
-      "primaryUrl": "https://popcornmovies.org/home",
-      "mirrors": [],
-      "name": "PopcornMovies",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD"
-      ],
-      "priority": 82,
-      "isFeatured": false
-    },
-    {
-      "id": "popr",
-      "primaryUrl": "https://popr.ink/",
-      "mirrors": [],
-      "name": "Popr (Poprink)",
-      "categoryId": "english_movies",
-      "badges": [
-        "HD",
-        "Caution"
       ],
       "priority": 80,
       "isFeatured": false
@@ -861,51 +1064,6 @@
       ],
       "priority": 100,
       "isFeatured": true
-    },
-    {
-      "id": "allmanga",
-      "primaryUrl": "https://allmanga.to/anime?tr=sub&cty=ALL",
-      "mirrors": [
-        "https://allmanga.to/"
-      ],
-      "name": "AllManga",
-      "categoryId": "anime_manga_ln",
-      "badges": [
-        "All-in-One",
-        "Sub/Dub"
-      ],
-      "priority": 100,
-      "isFeatured": true
-    },
-    {
-      "id": "nekowatch",
-      "primaryUrl": "https://nekowatch.xyz/",
-      "mirrors": [],
-      "name": "NekoWatch",
-      "scheduleUrl": "https://nekowatch.xyz/",
-      "categoryId": "anime_manga_ln",
-      "badges": [
-        "Anime",
-        "Manga",
-        "Schedule"
-      ],
-      "priority": 90,
-      "isFeatured": false
-    },
-    {
-      "id": "kimcartoon",
-      "primaryUrl": "https://kimcartoon.si/",
-      "mirrors": [
-        "https://kimcartoon.me/"
-      ],
-      "name": "KimCartoon",
-      "categoryId": "cartoons",
-      "badges": [
-        "Cartoons",
-        "Archive"
-      ],
-      "priority": 90,
-      "isFeatured": false
     }
   ]
 }
