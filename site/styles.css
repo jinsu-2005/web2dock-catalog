@@ -1133,13 +1133,15 @@ html[data-theme="light"] .icon-sun {
   color: var(--muted);
 }
 
-.footer-top {
+.footer-top,
+.footer-author {
   text-decoration: none;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
-.footer-top:hover {
+.footer-top:hover,
+.footer-author:hover {
   color: var(--accent-soft);
 }
 
