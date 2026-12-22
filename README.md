@@ -11,8 +11,13 @@ Curated site directory and JSON feed for [Web2Dock](https://github.com/jinsu-200
 
 ## Add to Web2Dock
 
-1. On Android with Web2Dock installed, open the website and tap **Add to App**.
-2. Or go to **Catalog → Sources → Add URL** and paste the raw JSON URL above.
+**One-tap (Android):** Open the [catalog website](https://jinsu-2005.github.io/web2dock-catalog/) and tap **Add to App**.
+
+**Or manually:**
+1. Open **Web2Dock** on Android.
+2. Go to **Catalog → Sources → Add URL**.
+3. Paste `https://raw.githubusercontent.com/jinsu-2005/web2dock-catalog/main/catalog.json`.
+4. Tap **Add Catalog**.
 
 ## Contribute
 
