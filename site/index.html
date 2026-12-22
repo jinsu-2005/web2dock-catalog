@@ -213,90 +213,103 @@
 
       <section class="section" id="catalog">
         <div class="container">
-          <div class="section-head">
-            <h2>Browse sites</h2>
-            <p class="section-sub">Search, filter by category, or open backup mirrors.</p>
+          <div class="catalog-toggle-bar">
+            <div class="catalog-toggle-copy">
+              <h2>Browse sites</h2>
+              <p class="section-sub" id="catalogToggleMeta">66 sites · 9 categories</p>
+            </div>
+            <button
+              class="btn btn-primary btn-sm"
+              id="toggleCatalogBtn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="catalogContent"
+            >
+              Show catalog
+            </button>
           </div>
 
-          <div class="toolbar">
-            <div class="search-wrap">
-              <label class="sr-only" for="searchInput">Search sites, badges, or domains</label>
-              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.35-4.35"></path>
-              </svg>
-              <input
-                id="searchInput"
-                type="search"
-                placeholder="Search sites, badges, or domains..."
-                autocomplete="off"
-              />
+          <div class="catalog-content" id="catalogContent" hidden>
+            <div class="toolbar">
+              <div class="search-wrap">
+                <label class="sr-only" for="searchInput">Search sites, badges, or domains</label>
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search sites, badges, or domains..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="toolbar-controls">
+                <button
+                  class="toggle-chip"
+                  id="featuredOnlyBtn"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  Featured only
+                </button>
+                <label class="sr-only" for="sortSelect">Sort entries</label>
+                <select id="sortSelect" class="select-input">
+                  <option value="priority">Sort: Priority</option>
+                  <option value="name">Sort: Name (A-Z)</option>
+                  <option value="mirrors">Sort: Most mirrors</option>
+                </select>
+              </div>
             </div>
 
-            <div class="toolbar-controls">
-              <button
-                class="toggle-chip"
-                id="featuredOnlyBtn"
-                type="button"
-                aria-pressed="false"
-              >
-                Featured only
+            <div
+              class="category-bar"
+              id="categoryBar"
+              role="tablist"
+              aria-label="Filter catalog by category"
+            ></div>
+
+            <div class="results-meta">
+              <span id="resultsCount">Loading catalog...</span>
+              <button class="text-link" id="resetFiltersBtn" type="button" hidden>
+                Clear filters
               </button>
-              <label class="sr-only" for="sortSelect">Sort entries</label>
-              <select id="sortSelect" class="select-input">
-                <option value="priority">Sort: Priority</option>
-                <option value="name">Sort: Name (A-Z)</option>
-                <option value="mirrors">Sort: Most mirrors</option>
-              </select>
             </div>
-          </div>
 
-          <div
-            class="category-bar"
-            id="categoryBar"
-            role="tablist"
-            aria-label="Filter catalog by category"
-          ></div>
+            <div class="card-grid" id="catalogGrid" aria-live="polite">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
 
-          <div class="results-meta">
-            <span id="resultsCount">Loading catalog...</span>
-            <button class="text-link" id="resetFiltersBtn" type="button" hidden>
-              Clear filters
-            </button>
-          </div>
+            <div class="load-more-wrap" id="loadMoreWrap" hidden>
+              <button class="btn btn-secondary" id="loadMoreBtn" type="button">
+                Show more
+              </button>
+              <button class="text-link" id="showLessBtn" type="button" hidden>
+                Show less
+              </button>
+            </div>
 
-          <div class="card-grid" id="catalogGrid" aria-live="polite">
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-          </div>
+            <div class="empty-state" id="emptyState" hidden>
+              <h3>No matching sites found</h3>
+              <p>Try a different keyword or reset the active category filter.</p>
+              <button class="btn btn-secondary btn-sm" type="button" id="emptyResetBtn">
+                Reset filters
+              </button>
+            </div>
 
-          <div class="load-more-wrap" id="loadMoreWrap" hidden>
-            <button class="btn btn-secondary" id="loadMoreBtn" type="button">
-              Show more
-            </button>
-            <button class="text-link" id="showLessBtn" type="button" hidden>
-              Show less
-            </button>
-          </div>
-
-          <div class="empty-state" id="emptyState" hidden>
-            <h3>No matching sites found</h3>
-            <p>Try a different keyword or reset the active category filter.</p>
-            <button class="btn btn-secondary btn-sm" type="button" id="emptyResetBtn">
-              Reset filters
-            </button>
-          </div>
-
-          <div class="error-state" id="errorState" hidden>
-            <h3>Could not load catalog data</h3>
-            <p id="errorMessage">Please verify catalog.json is reachable and try again.</p>
-            <button class="btn btn-primary btn-sm" type="button" id="retryLoadBtn">
-              Retry
-            </button>
+            <div class="error-state" id="errorState" hidden>
+              <h3>Could not load catalog data</h3>
+              <p id="errorMessage">Please verify catalog.json is reachable and try again.</p>
+              <button class="btn btn-primary btn-sm" type="button" id="retryLoadBtn">
+                Retry
+              </button>
+            </div>
           </div>
         </div>
       </section>

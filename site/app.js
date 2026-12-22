@@ -27,6 +27,9 @@
     statApps: document.getElementById("statApps"),
     statCategories: document.getElementById("statCategories"),
     statMirrors: document.getElementById("statMirrors"),
+    catalogToggleMeta: document.getElementById("catalogToggleMeta"),
+    toggleCatalogBtn: document.getElementById("toggleCatalogBtn"),
+    catalogContent: document.getElementById("catalogContent"),
     searchInput: document.getElementById("searchInput"),
     featuredOnlyBtn: document.getElementById("featuredOnlyBtn"),
     sortSelect: document.getElementById("sortSelect"),
@@ -284,6 +287,9 @@
     els.statApps.textContent = String(apps.length);
     els.statCategories.textContent = String(categories.length);
     els.statMirrors.textContent = String(totalMirrors);
+    if (els.catalogToggleMeta) {
+      els.catalogToggleMeta.textContent = `${apps.length} sites · ${categories.length} categories`;
+    }
 
     renderCategories(categories, apps);
     populateBuilderCategories(categories);
@@ -678,6 +684,22 @@
       state.visibleCount = getPageSize();
       renderApps();
       document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    const setCatalogOpen = (open) => {
+      els.catalogContent.hidden = !open;
+      els.toggleCatalogBtn.setAttribute("aria-expanded", String(open));
+      els.toggleCatalogBtn.textContent = open ? "Hide catalog" : "Show catalog";
+    };
+
+    els.toggleCatalogBtn.addEventListener("click", () => {
+      setCatalogOpen(els.catalogContent.hidden);
+    });
+
+    document.querySelectorAll('a[href="#catalog"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        setCatalogOpen(true);
+      });
     });
 
     els.resetFiltersBtn.addEventListener("click", resetFilters);
